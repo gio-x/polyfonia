@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-it="Polyfonia – Assistenza">Polyfonia – Support</title>
+<meta name="description" content="Help with Polyfonia, the mixer for the Mac menu bar: answers to common questions and how to write to us. In English and Italian.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Polyfonia">
+<meta property="og:title" content="Polyfonia – Support">
+<meta property="og:description" content="Answers to common questions about Polyfonia, the mixer for the Mac menu bar, and how to write to us.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<style>
+  /* The palette of the store pictures ("pro-nero"), as on the privacy policy: black, off-white type, grey for what
+     comes second. The page has no colour of its own: colour comes only from the app, its icon, its faders and its
+     cobalt (the Mac's own fader, the app's focus ring). Light mode is the same page on the warm off-white of the
+     other pages (#f5f4f1). */
+  :root {
+    color-scheme: dark light;
+    --bg: #000000;
+    --head: #f2f1ee; --text: #d8d7d3; --text-2: #b8b7b2; --muted: #9c9b97;
+    --rule: rgba(255,255,255,0.13); --underline: rgba(255,255,255,0.36);
+    --card: rgba(255,255,255,0.045); --chip: rgba(255,255,255,0.11);
+    --accent: #4d8cff;
+    --nav-bg: rgba(0,0,0,0.74);
+    --glow: 1;
+    --icon-shadow: drop-shadow(0 10px 24px rgba(0,0,0,0.6));
+    --shot-shadow: 0 28px 70px rgba(0,0,0,0.55);
+    --gutter: 20px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f4f1;
+      --head: #1d1d1f; --text: #2c2c2a; --text-2: #4a4946; --muted: #6a6966;
+      --rule: rgba(0,0,0,0.12); --underline: rgba(0,0,0,0.30);
+      --card: rgba(255,255,255,0.72); --chip: rgba(0,0,0,0.06);
+      --accent: #2f6cdb;
+      --nav-bg: rgba(245,244,241,0.82);
+      --glow: 0;
+      --icon-shadow: drop-shadow(0 8px 18px rgba(0,0,0,0.18));
+      --shot-shadow: 0 22px 56px rgba(30,25,20,0.20), 0 2px 8px rgba(30,25,20,0.10);
+    }
+  }
+  @media (max-width: 480px) { :root { --gutter: 16px; } }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, h4, .facts dt, .legend dt {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  h1, h2, h3, h4 { color: var(--head); font-weight: 600; text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  img { display: block; max-width: 100%; height: auto; }
+  b, strong { color: var(--head); font-weight: 600; }
+  [id] { scroll-margin-top: 72px; }
+  #en, #it { scroll-margin-top: 96px; }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--underline); }
+  a:hover { text-decoration-color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(100% - 2 * var(--gutter), 680px); margin-inline: auto; }
+  .skip { position: absolute; left: 12px; top: -200px; z-index: 50; padding: 8px 14px; border-radius: 10px;
+          background: var(--head); color: var(--bg); font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Language switch without JavaScript, as on the other pages: English by default, Italian when the address ends
+     in #it (or in any anchor of the Italian half). Without :has() both halves stack, English first. */
+  @supports selector(:has(a)) {
+    .l-it { display: none; }
+    body:has(.l-it:target, .l-it :target) .l-en { display: none; }
+    body:has(.l-it:target, .l-it :target) .l-it { display: block; }
+  }
+
+  /* navigation: sticky only where the language switch works (otherwise two bars would stack at the top) */
+  .nav { position: relative; z-index: 10; background: var(--nav-bg); border-bottom: 1px solid var(--rule);
+         -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+  @supports selector(:has(a)) { .nav { position: sticky; top: 0; } }
+  .nav .bar { width: min(100% - 2 * var(--gutter), 1080px); margin-inline: auto; min-height: 56px; padding-block: 8px;
+              display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+  .brandlink { display: inline-flex; align-items: center; gap: 10px; color: var(--head); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+  .brandlink img { width: 28px; height: 28px; }
+  .nav ul { display: flex; align-items: center; gap: 18px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+  .nav ul a { color: var(--text-2); text-decoration: none; }
+  .nav ul a:hover { color: var(--head); }
+  .langsw { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; }
+  .langsw a, .langsw span { display: block; padding: 3px 10px; border-radius: 999px; }
+  .langsw span { background: var(--chip); color: var(--head); }
+  .nav .langsw a { color: var(--muted); }
+  .nav .langsw a:hover { color: var(--head); }
+  @media (max-width: 400px) { .nav .hide-s { display: none; } }
+  /* the narrowest phones (320 points): the icon alone, the name kept for screen readers */
+  @media (max-width: 340px) {
+    .brandlink span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .nav ul { gap: 12px; }
+  }
+
+  /* opening: the icon in a faint light of its own three colours, then the address to write to */
+  .hero { position: relative; z-index: 0; padding-top: clamp(44px, 10vw, 104px); }
+  .mark { position: relative; display: inline-block; }
+  .mark::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+                  left: -40px; right: -40px; top: -28px; bottom: -38px; opacity: var(--glow);
+                  background: radial-gradient(closest-side at 28% 62%, rgba(245,102,92,0.28), transparent),
+                              radial-gradient(closest-side at 50% 70%, rgba(77,199,128,0.22), transparent),
+                              radial-gradient(closest-side at 72% 62%, rgba(72,148,245,0.28), transparent);
+                  filter: blur(14px); }
+  .appicon { width: 64px; height: 64px; margin-left: -3px; filter: var(--icon-shadow); }
+  .eyebrow, .toc-title { margin: 0; color: var(--muted); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero .eyebrow { margin-top: 24px; }
+  h1 { margin: 10px 0 0; font-size: clamp(2.25rem, 8.4vw, 4rem); line-height: 1.05; letter-spacing: -0.032em; }
+  .lede { margin: 18px 0 0; max-width: 34em; color: var(--text-2); font-size: clamp(1.125rem, 3.1vw, 1.3125rem);
+          line-height: 1.45; letter-spacing: -0.008em; }
+  .reach { margin: clamp(28px, 6vw, 40px) 0 0; padding: 18px 22px 20px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); }
+  .reach p { margin: 0; }
+  .reach .label { color: var(--muted); font-size: 0.9375rem; }
+  .reach .mail { display: inline-block; margin-top: 2px; color: var(--head); font-size: clamp(1.375rem, 5.6vw, 1.875rem); font-weight: 600;
+                 line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .reach .note { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+
+  /* contents */
+  .toc { margin: clamp(24px, 5vw, 32px) 0 0; padding: 16px 22px 12px; border: 1px solid var(--rule); border-radius: 16px; }
+  .toc .toc-title { margin-bottom: 4px; }
+  .toc ul { margin: 0; padding: 0; list-style: none; }
+  .toc li { break-inside: avoid; }
+  .toc a { display: inline-block; padding: 5px 0; color: var(--text); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+
+  /* sections */
+  .sec { margin-top: clamp(44px, 9vw, 72px); padding-top: clamp(28px, 6vw, 40px); border-top: 1px solid var(--rule); }
+  .sec > h2 { margin: 0 0 12px; font-size: clamp(1.5rem, 4.8vw, 2rem); line-height: 1.15; letter-spacing: -0.022em; }
+  .sec > p { margin: 0 0 14px; }
+  .sec > h3 { margin: 26px 0 8px; font-size: 1.1875rem; line-height: 1.3; letter-spacing: -0.014em; }
+  .intro { color: var(--text-2); max-width: 36em; }
+  .small { color: var(--muted); font-size: 0.9375rem; }
+
+  /* two quick fixes, side by side when there is room */
+  .fixes { display: grid; gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+  @media (min-width: 600px) { .fixes { grid-template-columns: 1fr 1fr; } }
+  .fixes li { padding: 18px 20px 20px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); }
+  .fixes h3 { margin: 0; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.014em; }
+  .fixes p { margin: 8px 0 0; color: var(--text-2); font-size: 1rem; line-height: 1.55; }
+
+  /* questions: one per row, thin rules between them, a plus that becomes a minus */
+  .faq { margin: 18px 0 0; }
+  .faq details { border-top: 1px solid var(--rule); }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary { display: block; position: relative; padding: 17px 36px 17px 0; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::marker { content: ""; }
+  .faq summary h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.014em; }
+  .faq summary::after { content: ""; position: absolute; right: 4px; top: calc(17px + 0.3em); width: 14px; height: 14px; color: var(--muted);
+                        background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat,
+                                    linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat; }
+  .faq summary:hover::after { color: var(--head); }
+  .faq details[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat; }
+  @media (forced-colors: active) {
+    .faq summary::after { content: "+"; content: "+" / ""; width: auto; height: auto; top: 17px; background: none; }
+    .faq details[open] > summary::after { content: "\2212"; content: "\2212" / ""; background: none; }
+  }
+  .answer { padding: 0 0 24px; }
+  .answer p { margin: 0 0 12px; }
+  .answer h4 { margin: 20px 0 6px; font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .answer ul, .answer ol { margin: 0 0 14px; padding-left: 1.3em; }
+  .answer li { margin: 6px 0; padding-left: 0.15em; }
+  .answer li::marker { color: var(--muted); }
+  .answer > :last-child { margin-bottom: 0; }
+  .after-faq { margin: 22px 0 0; color: var(--text-2); }
+
+  /* where things are: the real panel, in a faint light of its faders' colours, and a legend */
+  .panelshot { position: relative; z-index: 0; margin: 22px 0 0; max-width: 460px; }
+  .panelshot::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 8% 4% 2%; opacity: var(--glow);
+                       background: radial-gradient(closest-side at 22% 50%, rgba(245,102,92,0.30), transparent),
+                                   radial-gradient(closest-side at 52% 56%, rgba(77,199,128,0.22), transparent),
+                                   radial-gradient(closest-side at 82% 50%, rgba(72,148,245,0.30), transparent);
+                       filter: blur(28px); }
+  .panelshot img { width: 100%; border-radius: clamp(14px, 3vw, 20px); background: #262626; box-shadow: var(--shot-shadow); }
+  @media (forced-colors: active) { .mark::before, .panelshot::before { display: none; } }
+  .legend { display: grid; column-gap: 36px; margin: 30px 0 0; }
+  @media (min-width: 600px) { .legend { grid-template-columns: 1fr 1fr; } }
+  .legend > div { padding: 12px 0 14px; border-top: 1px solid var(--rule); }
+  .legend dt { color: var(--head); font-weight: 600; letter-spacing: -0.01em; }
+  .legend dd { margin: 2px 0 0; color: var(--muted); line-height: 1.5; }
+  .legend dd b { color: var(--text); }
+
+  /* requirements and purchase, ruled like the list in the fifth store picture */
+  .facts { display: grid; column-gap: 40px; margin: 16px 0 0; }
+  @media (min-width: 600px) { .facts { grid-template-columns: 1fr 1fr; } }
+  .facts > div { padding: 14px 0 16px; border-top: 1px solid var(--rule); }
+  .facts dt { color: var(--head); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.012em; }
+  .facts dd { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
+
+  /* the trader's contact details */
+  .contact { margin: 16px 0 14px; padding: 18px 22px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card);
+             font-style: normal; line-height: 1.6; overflow-wrap: anywhere; }
+  .contact > * { display: block; }
+  .contact strong { font-size: 1.0625rem; }
+  .contact .k { color: var(--muted); }
+  .contact a { width: fit-content; max-width: 100%; }
+
+  /* footer */
+  .foot { margin-top: clamp(64px, 12vw, 112px); padding: 28px 0 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+  .foot p { margin: 0 0 6px; }
+  .foot ul { display: flex; flex-wrap: wrap; margin: 0 0 14px; padding: 0; list-style: none; }
+  .foot li + li::before { content: "·"; content: "·" / ""; margin: 0 9px; }
+  .foot a { color: var(--text-2); }
+
+  @media (min-width: 600px) {
+    .toc ul { columns: 2; column-gap: 32px; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --head: #000; --text: #1a1a1a; --text-2: #333; --muted: #555;
+            --rule: #ccc; --underline: #999; --card: transparent; --chip: #eee; --glow: 0; --icon-shadow: none; --shot-shadow: none; }
+    body { background: #fff; font-size: 11pt; }
+    .nav, .skip, .toc { display: none !important; }
+    .faq summary::after { display: none; }
+    .sec, .faq details { break-inside: avoid-page; }
+    .answer a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip l-en" href="#en">Skip to content</a>
+<a class="skip l-it" lang="it" href="#it">Vai al contenuto</a>
+
+<!-- ===================== ENGLISH ===================== -->
+<nav class="nav l-en" aria-label="Main">
+  <div class="bar">
+    <a class="brandlink" href="index.html"><img src="icon.png" alt="" width="28" height="28"><span>Polyfonia</span></a>
+    <ul role="list">
+      <li><a href="privacy.html">Privacy</a></li>
+      <li class="hide-s"><a href="press.html">Press</a></li>
+      <li><span class="langsw"><span aria-current="true">EN</span><a href="#it" hreflang="it" lang="it" aria-label="Italiano">IT</a></span></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== ITALIANO ===================== -->
+<nav class="nav l-it" lang="it" aria-label="Principale">
+  <div class="bar">
+    <a class="brandlink" href="index.html#it"><img src="icon.png" alt="" width="28" height="28"><span>Polyfonia</span></a>
+    <ul role="list">
+      <li><a href="privacy.html#it">Privacy</a></li>
+      <li class="hide-s"><a href="press.html#it">Stampa</a></li>
+      <li><span class="langsw"><a href="#en" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">IT</span></span></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="l-en" id="en">
+<div class="wrap">
+
+<header class="hero">
+  <span class="mark"><img class="appicon" src="icon.png" alt="" width="64" height="64"></span>
+  <p class="eyebrow">Support</p>
+  <h1>How can we help?</h1>
+  <p class="lede">Answers to common questions about Polyfonia, and how to write to us.</p>
+  <div class="reach">
+    <p class="label">Write to us</p>
+    <p><a class="mail" href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a></p>
+    <p class="note">In English or Italian. If something doesn’t work, <a href="#write">paste the diagnostic text</a> into your email.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-labelledby="en-toc">
+  <p class="toc-title" id="en-toc">On this page</p>
+  <ul role="list">
+    <li><a href="#fixes">Two quick fixes</a></li>
+    <li><a href="#faq">Questions and answers</a></li>
+    <li><a href="#panel">Where things are</a></li>
+    <li><a href="#write">Writing to us</a></li>
+    <li><a href="#glance">Requirements and purchase</a></li>
+  </ul>
+</nav>
+
+<section class="sec" id="fixes" aria-labelledby="fixes-h">
+  <h2 id="fixes-h">Two quick fixes</h2>
+  <ul class="fixes" role="list">
+    <li>
+      <h3>Something sounds wrong?</h3>
+      <p>Quit Polyfonia: click its icon in the menu bar, then the <b>…</b> button at the top right of the panel, then <b>Quit Polyfonia</b>. Every app goes back to its normal volume. Open Polyfonia again and each app gets back the volume you gave it.</p>
+    </li>
+    <li>
+      <h3>Can’t see the icon?</h3>
+      <p>When the menu bar is full, the icon can end up hidden behind the notch. Open Polyfonia again from the Applications folder or with Spotlight: the panel opens (if Polyfonia wasn’t running, open it a second time). Then set a <b>Keyboard shortcut to open the panel</b> in <b>Settings › General</b>, or turn on <b>Show icon in the Dock</b>. On recent versions of macOS, also check that Polyfonia is allowed in <b>System Settings › Menu Bar</b>.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions and answers</h2>
+  <p class="intro">In these answers, <b>Settings</b> means Polyfonia’s own settings: click its icon in the menu bar, then the <b>…</b> button at the top right of the panel, and choose <b>Settings…</b>.</p>
+
+  <div class="faq">
+
+    <details id="permission">
+      <summary><h3>Why does Polyfonia ask for “System Audio Recording”, and how do I turn it on?</h3></summary>
+      <div class="answer">
+        <p>macOS lets Polyfonia change the volume of other apps only with this permission. Polyfonia uses it for one thing: the sound of each app you adjust passes through Polyfonia, in memory on your Mac, so that its volume can be changed, then goes straight on to your speakers or headphones. It is never recorded, saved or sent anywhere. Polyfonia never uses the microphone and does not record your screen.</p>
+        <p>The first time you open Polyfonia, click <b>Grant permission</b> in the welcome window, then <b>Allow</b> in the macOS dialog. macOS may also ask the first time Polyfonia adjusts an app. If you chose <b>Later</b>, open <b>Settings › Permission</b>, click <b>Check audio permission…</b> and, if macOS asks, choose <b>Allow</b>.</p>
+        <h4>If you refused it or turned it off (macOS 15 or later)</h4>
+        <ol>
+          <li>Open <b>System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording</b>.</li>
+          <li>Under <b>System Audio Recording Only</b>, turn on Polyfonia. It doesn’t need screen recording.</li>
+          <li>Quit Polyfonia and open it again: macOS keeps a refusal until Polyfonia is quit and reopened.</li>
+        </ol>
+        <p>Without the permission Polyfonia can’t change volumes: every app simply plays at its normal volume. You can turn the permission off at any time, in the same place. On macOS 14, if the permission was refused, write to us.</p>
+      </div>
+    </details>
+
+    <details id="missing">
+      <summary><h3>An app is missing from the panel, or I can’t hear it</h3></summary>
+      <div class="answer">
+        <p>An app appears in the panel as soon as it plays sound while Polyfonia is open. It stays there while the app is open, even when paused, and leaves about 15 seconds after you quit it. macOS system sounds and command-line tools never appear. With more than seven apps, the panel scrolls sideways.</p>
+        <h4>If an app is missing while it plays</h4>
+        <ul>
+          <li>It may be hidden: open <b>Settings › Apps in the panel</b> and turn its switch on.</li>
+          <li>Quit and reopen that app.</li>
+          <li>Still missing? Write to us with the name of the app.</li>
+        </ul>
+        <h4>If you can’t hear an app</h4>
+        <ul>
+          <li>A speaker button on a coral circle under the app means it’s muted: click it.</li>
+          <li>A yellow <b>Solo</b> on another app means only that app is heard: click it again.</li>
+          <li>Check the Mac channel on the right: its volume and the output in use. The sound may be going to headphones or a display.</li>
+          <li>Polyfonia remembers volume and mute separately for each output: an app you muted on the speakers is muted again when you go back to them.</li>
+          <li>Right-click the channel and choose <b>Back to 100%</b>: the app goes back to 100% with its sound on.</li>
+          <li>To set every app back to 100% at once: <b>Settings › Volumes › Reset all apps to 100%</b>. Careful: the note under that button warns that it also forgets the volumes Polyfonia remembers for each output.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="outputs">
+      <summary><h3>AirPods, headphones and other outputs</h3></summary>
+      <div class="answer">
+        <p>Polyfonia works on the output your Mac is using, the one chosen in <b>System Settings › Sound › Output</b>. When you connect AirPods or headphones and the Mac switches to them, Polyfonia follows. The Mac channel, on the right, shows the output in use and sets its volume.</p>
+        <p><b>One volume for each output.</b> Polyfonia remembers each app’s volume separately for each output: music at 30% on the speakers and 60% on your AirPods. When you switch, every app gets back the volume you gave it on that output. On an output you have never used, an app starts from the last volume you gave it.</p>
+        <p>Some outputs, such as HDMI, some displays and some USB audio interfaces, have no volume that the Mac can set: there the Mac channel says “The Mac can’t change this device’s volume. Use the device’s own buttons.” The app faders still work.</p>
+        <p>Polyfonia 1.0 doesn’t send different apps to different outputs.</p>
+      </div>
+    </details>
+
+    <details id="boost">
+      <summary><h3>Can an app go above 100%?</h3></summary>
+      <div class="answer">
+        <p>Yes. Each app’s fader goes from 0 to 150%; the Mac fader stops at 100%. Above 100% the bar continues in amber and the percentage turns amber too: that’s the boost, for an app that plays too quietly. At 150% the signal is multiplied by 1.5 (about +3.5 dB), and a soft limiter rounds off the loudest peaks instead of letting them clip.</p>
+        <ul>
+          <li>At 100% the fader holds for a moment, and on a Force Touch trackpad you feel a light click. You can turn the click off in <b>Settings › Panel › Trackpad click</b>.</li>
+          <li>Back to 100%: double-click the app’s fader, or right-click the channel and choose <b>Back to 100%</b>.</li>
+          <li>Don’t need it? Turn off <b>Settings › Panel › Boost above 100%</b>: faders then stop at 100%, and boosted apps go back to 100%.</li>
+          <li>If everything sounds quiet, raise the Mac volume first: the boost is for the one app that is quieter than the others.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="solo">
+      <summary><h3>How does Solo work?</h3></summary>
+      <div class="answer">
+        <p>Click <b>Solo</b> under an app to hear only that app: every other app is muted, hidden ones too, and the button turns yellow. Click it again and exactly the apps that Solo muted play again; the ones you muted yourself stay muted.</p>
+        <ul>
+          <li><b>Solo</b> on another app moves the Solo there.</li>
+          <li>Solo needs at least one other app that Polyfonia sees, shown or hidden.</li>
+          <li>If you quit the soloed app, the Solo ends about 15 seconds later and the other apps play again.</li>
+          <li>If you quit Polyfonia during a Solo, the apps that Solo muted don’t stay muted, not even when you open Polyfonia again.</li>
+          <li>The speaker button is different: it mutes just that app.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="hide">
+      <summary><h3>Can I hide an app?</h3></summary>
+      <div class="answer">
+        <p>Yes. Right-click or Control-click its channel (the fader works too) and choose <b>Hide this app</b>. The app leaves the panel, and the volume and mute you gave it stay and keep working.</p>
+        <p>To bring it back, open <b>Settings › Apps in the panel</b> and turn its switch on. The list shows every app that Polyfonia sees now and the hidden ones, and its switches hide or show any of them.</p>
+        <p>An app hidden while it was muted stays muted: if you can’t hear an app, look there first.</p>
+      </div>
+    </details>
+
+    <details id="login">
+      <summary><h3>How do I open Polyfonia at login?</h3></summary>
+      <div class="answer">
+        <p>Turn on <b>Settings › General › Open at login</b> (it’s off at first). From then on, macOS opens Polyfonia when you log in, with its icon in the menu bar.</p>
+        <ul>
+          <li>macOS may ask you to approve it, for example if you once turned Polyfonia off in the login items. Polyfonia then opens the right page of System Settings: turn Polyfonia on there.</li>
+          <li>You can also check it or remove it in <b>System Settings › General › Login Items &amp; Extensions</b> (on macOS 14: <b>Login Items</b>).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="trial">
+      <summary><h3>How do the free trial and the purchase work?</h3></summary>
+      <div class="answer">
+        <p>Polyfonia is a free download. You can try it free for 7 days with every feature, then a one-time purchase unlocks it. No subscription.</p>
+        <p>The trial starts only when you press <b>Start free trial</b> at the bottom of the panel (or <b>Start 7-day free trial</b> in <b>Settings › Purchase</b>), not when you first open the app. It is a free in-app purchase: the App Store asks you to confirm it, and nothing is charged. The button becomes active once you have granted the audio permission and an app has appeared in the panel, so no day of the trial is lost.</p>
+        <p>Until you start the trial, Polyfonia shows your apps, but their faders, mute and Solo stay locked and dimmed; the Mac fader works.</p>
+        <ul>
+          <li>During the trial, the panel shows how many days are left.</li>
+          <li>Apple keeps the date your trial started with your Apple Account, so reinstalling Polyfonia doesn’t restart it.</li>
+          <li>When the trial ends, app faders, mute and Solo lock, and every app goes back to its normal volume. The Mac fader keeps working, and your volumes are kept for when you unlock.</li>
+        </ul>
+        <p><b>To buy</b>, once the trial has started (or after it ends), press <b>Unlock</b> at the bottom of the panel or in <b>Settings › Purchase</b>. To buy straight away, start the trial first: <b>Unlock</b> appears at once. The price, in your currency, is the one shown in the App Store confirmation. It’s one purchase, with 1.x updates included. Afterwards, <b>Settings › Purchase</b> says “Polyfonia is unlocked. Thank you!”.</p>
+        <p>If a parent has to approve the purchase (Ask to Buy), Polyfonia says the purchase is waiting for approval, and unlocks as soon as the parent approves it.</p>
+      </div>
+    </details>
+
+    <details id="restore">
+      <summary><h3>How do I restore my purchase on a new Mac?</h3></summary>
+      <div class="answer">
+        <ol>
+          <li>On the new Mac, sign in to the App Store with the Apple Account you bought Polyfonia with.</li>
+          <li>Download Polyfonia (the download is free) and open it.</li>
+          <li>Polyfonia usually recognizes the unlock automatically: <b>Settings › Purchase</b> says “Polyfonia is unlocked. Thank you!”.</li>
+          <li>If it isn’t, click <b>Restore purchases</b> in <b>Settings › Purchase</b> and sign in if macOS asks you to.</li>
+        </ol>
+        <p>If Polyfonia says “No previous purchase was found for this Apple Account.”, check that the App Store is using the Apple Account you bought with, then try again.</p>
+        <p>Your volumes and settings are kept on each Mac, not with the purchase: they reach the new Mac only if you move your data with Migration Assistant. The free trial doesn’t start again on a new Mac either.</p>
+      </div>
+    </details>
+
+    <details id="refunds">
+      <summary><h3>How do I get a refund?</h3></summary>
+      <div class="answer">
+        <p>Payments and refunds on the App Store are handled by Apple: we can’t issue refunds, and we never see your payment details. To ask Apple for a refund:</p>
+        <ol>
+          <li>Go to <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> and sign in with your Apple Account.</li>
+          <li>Choose <b>I’d like to</b>, then <b>Request a refund</b>.</li>
+          <li>Choose the reason and the Polyfonia purchase, then submit.</li>
+        </ol>
+        <p>Apple says to allow 24 to 48 hours for an update. If Apple approves the refund, Polyfonia is no longer unlocked; you can buy it again at any time. The free trial costs nothing, so there is nothing to refund for it. In countries and regions with consumer protection laws, you keep the rights those laws give you.</p>
+        <p>Apple’s guide: <a href="https://support.apple.com/en-us/118223">Request a refund for apps or content that you bought from Apple</a>.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <p class="after-faq">Didn’t find your answer? Write to <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>.</p>
+</section>
+
+<section class="sec" id="panel" aria-labelledby="panel-h">
+  <h2 id="panel-h">Where things are</h2>
+  <p class="intro">Click the Polyfonia icon in the menu bar to open the panel. Every app that plays sound has its own channel; the Mac is on the right.</p>
+  <figure class="panelshot">
+    <img src="media/panel.jpg" width="1000" height="918" loading="lazy" decoding="async"
+         alt="The Polyfonia panel. At the top, the name Polyfonia and, on the right, the … button. Four app channels, each with a percentage, a vertical fader, the app’s icon and name, a speaker button and a Solo button: Music at 60% and Safari at 100%; FaceTime at 125%, with its percentage and the top of its fader in amber; Podcasts at 40%, muted, with its speaker button on a coral circle and its fader grey. Small bars under the percentages of Music and FaceTime show that they are playing. On the right, after a thin line, the Mac channel: MacBook Air at 50%, with its own speaker button.">
+  </figure>
+  <dl class="legend">
+    <div><dt>Fader and percentage</dt><dd>Drag the fader or scroll on it. Double-click an app’s fader to go back to 100%. Above 100% the bar continues in amber and the percentage turns amber too.</dd></div>
+    <div><dt>Three small bars</dt><dd>Under the percentage: the app is playing right now.</dd></div>
+    <div><dt>Speaker button</dt><dd>Mutes that app. On a coral circle, with the fader grey, the app is muted.</dd></div>
+    <div><dt>Solo</dt><dd>Hear only that app. It’s yellow while it’s on.</dd></div>
+    <div><dt>Mac</dt><dd>On the right, after a thin line: the volume of the output in use, here a MacBook Air.</dd></div>
+    <div><dt>The … button</dt><dd>At the top right, with <b>Settings…</b>, <b>About Polyfonia</b> and <b>Quit Polyfonia</b>.</dd></div>
+    <div><dt>Right-click</dt><dd>Right-click or Control-click an app’s channel: <b>Back to 100%</b> and <b>Hide this app</b>.</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="write" aria-labelledby="write-h">
+  <h2 id="write-h">Writing to us</h2>
+  <p>Write to <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>, in English or Italian. Tell us which apps were playing, what you did and what happened, and whether you had just switched outputs, for example by connecting AirPods.</p>
+  <h3>Include the diagnostic text</h3>
+  <p>If something doesn’t work, the diagnostic text helps us find the cause. In Polyfonia, open <b>Settings › Support</b> and click <b>Copy diagnostic info</b>, then paste it into your email with Command-V.</p>
+  <p>It contains the versions of Polyfonia and macOS, the state of the audio permission and of the trial or purchase, the keyboard shortcut and whether Open at login is on, the kind of audio output (built-in, Bluetooth, USB…) without its name, the names and identifiers of the apps that use sound, with their volumes and a few technical audio figures, and recent error messages. It never contains audio. It goes only to your clipboard: read it before you send it, and delete any line you would rather not share.</p>
+  <p>We never need your passwords or your payment details: please don’t send them. The <a href="privacy.html#email">privacy policy</a> explains what happens to the emails you send us.</p>
+</section>
+
+<section class="sec" id="glance" aria-labelledby="glance-h">
+  <h2 id="glance-h">Requirements and purchase</h2>
+  <dl class="facts">
+    <!-- if the minimum moves to macOS 15.0, change it here and in the Italian half -->
+    <div><dt>Requirements</dt><dd>macOS 14.2 or later, on a Mac with Apple silicon or Intel.</dd></div>
+    <div><dt>Price</dt><dd>Free to try for 7 days, then a one-time purchase. No subscription.</dd></div>
+    <div><dt>Languages</dt><dd>English and Italian.</dd></div>
+    <div><dt>Privacy</dt><dd>Polyfonia itself has no internet access and never records sound; purchases go through the App Store. <a href="privacy.html">Privacy policy</a></dd></div>
+  </dl>
+</section>
+
+
+</div>
+</div>
+
+<!-- ===================== ITALIANO ===================== -->
+<div class="l-it" id="it" lang="it">
+<div class="wrap">
+
+<header class="hero">
+  <span class="mark"><img class="appicon" src="icon.png" alt="" width="64" height="64"></span>
+  <p class="eyebrow">Assistenza</p>
+  <h1>Come possiamo aiutarti?</h1>
+  <p class="lede">Le risposte alle domande più comuni su Polyfonia, e come scriverci.</p>
+  <div class="reach">
+    <p class="label">Scrivici</p>
+    <p><a class="mail" href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a></p>
+    <p class="note">In italiano o in inglese. Se qualcosa non funziona, <a href="#it-scrivici">incolla il testo di diagnostica</a> nell’email.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-labelledby="it-toc">
+  <p class="toc-title" id="it-toc">In questa pagina</p>
+  <ul role="list">
+    <li><a href="#it-rimedi">Due rimedi rapidi</a></li>
+    <li><a href="#it-domande">Domande e risposte</a></li>
+    <li><a href="#it-pannello">Dove si trova cosa</a></li>
+    <li><a href="#it-scrivici">Come scriverci</a></li>
+    <li><a href="#it-requisiti">Requisiti e acquisto</a></li>
+  </ul>
+</nav>
+
+<section class="sec" id="it-rimedi" aria-labelledby="it-rimedi-h">
+  <h2 id="it-rimedi-h">Due rimedi rapidi</h2>
+  <ul class="fixes" role="list">
+    <li>
+      <h3>Qualcosa suona male?</h3>
+      <p>Esci da Polyfonia: clicca la sua icona nella barra dei menu, poi il pulsante <b>…</b> in alto a destra nel pannello, poi <b>Esci da Polyfonia</b>. Ogni app torna al suo volume normale. Quando riapri Polyfonia, ogni app ritrova il volume che le avevi dato.</p>
+    </li>
+    <li>
+      <h3>Non trovi l’icona?</h3>
+      <p>Quando la barra dei menu è piena, l’icona può finire nascosta dietro il notch. Apri di nuovo Polyfonia dalla cartella Applicazioni o con Spotlight: si apre il pannello (se Polyfonia non era aperta, aprila una seconda volta). Poi, in <b>Impostazioni › Generali</b>, scegli una <b>Scorciatoia da tastiera per aprire il pannello</b>, oppure attiva <b>Mostra l’icona nel Dock</b>. Sulle versioni recenti di macOS controlla anche che Polyfonia sia consentita in <b>Impostazioni di Sistema › Barra dei menu</b>.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="sec" id="it-domande" aria-labelledby="it-domande-h">
+  <h2 id="it-domande-h">Domande e risposte</h2>
+  <p class="intro">In queste risposte, per <b>Impostazioni</b> si intendono quelle di Polyfonia: clicca la sua icona nella barra dei menu, poi il pulsante <b>…</b> in alto a destra nel pannello, e scegli <b>Impostazioni…</b>.</p>
+
+  <div class="faq">
+
+    <details id="it-permesso">
+      <summary><h3>Perché Polyfonia chiede il permesso “Registrazione audio di sistema”, e come si concede?</h3></summary>
+      <div class="answer">
+        <p>macOS permette a Polyfonia di cambiare il volume delle altre app solo con questo permesso. Polyfonia lo usa per una cosa sola: il suono di ogni app che regoli passa da Polyfonia, in memoria sul tuo Mac, per cambiarne il volume, poi prosegue dritto verso gli altoparlanti o le cuffie. Non viene mai registrato, salvato né inviato da nessuna parte. Polyfonia non usa mai il microfono e non registra lo schermo.</p>
+        <p>La prima volta che apri Polyfonia, concedi il permesso dalla finestra di benvenuto, poi scegli <b>Consenti</b> nella finestra di macOS. macOS può chiederlo anche la prima volta che Polyfonia regola un’app. Se avevi scelto <b>Più tardi</b>, apri <b>Impostazioni › Permesso</b>, premi <b>Verifica permesso audio…</b> e, se macOS lo chiede, scegli <b>Consenti</b>.</p>
+        <h4>Se l’hai rifiutato o tolto (macOS 15 o successivo)</h4>
+        <ol>
+          <li>Apri <b>Impostazioni di Sistema › Privacy e sicurezza › Registrazione schermo e audio di sistema</b>.</li>
+          <li>In <b>Solo registrazione audio di sistema</b>, attiva Polyfonia. Non serve la registrazione dello schermo.</li>
+          <li>Esci da Polyfonia e riaprila: macOS ricorda il rifiuto finché non chiudi e riapri Polyfonia.</li>
+        </ol>
+        <p>Senza il permesso Polyfonia non può cambiare i volumi: ogni app suona semplicemente al suo volume normale. Puoi togliere il permesso quando vuoi, nello stesso punto. Su macOS 14, se il permesso è stato rifiutato, scrivici.</p>
+      </div>
+    </details>
+
+    <details id="it-mancante">
+      <summary><h3>Un’app non compare nel pannello, oppure non la sento</h3></summary>
+      <div class="answer">
+        <p>Un’app compare nel pannello appena suona mentre Polyfonia è aperta. Resta lì finché l’app è aperta, anche in pausa, e sparisce circa 15 secondi dopo che l’hai chiusa. I suoni di sistema di macOS e gli strumenti da riga di comando non compaiono mai. Con più di sette app il pannello scorre di lato.</p>
+        <h4>Se un’app non compare mentre suona</h4>
+        <ul>
+          <li>Forse è nascosta: apri <b>Impostazioni › App nel pannello</b> e accendi il suo interruttore.</li>
+          <li>Chiudi e riapri quell’app.</li>
+          <li>Ancora niente? Scrivici il nome dell’app.</li>
+        </ul>
+        <h4>Se non senti un’app</h4>
+        <ul>
+          <li>Un tasto altoparlante su un cerchio color corallo sotto l’app vuol dire che è muta: cliccalo.</li>
+          <li>Un <b>Solo</b> giallo su un’altra app vuol dire che si sente solo quella: premilo di nuovo.</li>
+          <li>Guarda il canale Mac a destra: il volume e l’uscita in uso. Forse il suono va alle cuffie o a un monitor.</li>
+          <li>Polyfonia ricorda volume e muto separatamente per ogni uscita: un’app silenziata sugli altoparlanti è di nuovo muta quando torni agli altoparlanti.</li>
+          <li>Fai clic destro sul canale e scegli <b>Torna al 100%</b>: l’app torna al 100&#8239;% con l’audio attivo.</li>
+          <li>Per riportare al 100&#8239;% tutte le app insieme: <b>Impostazioni › Volumi › Riporta tutte le app al 100%</b>. Attenzione: la nota sotto quel pulsante avverte che dimentica anche i volumi che Polyfonia ricorda per ogni uscita.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="it-uscite">
+      <summary><h3>AirPods, cuffie e altre uscite</h3></summary>
+      <div class="answer">
+        <p>Polyfonia lavora sull’uscita che il Mac sta usando, quella scelta in <b>Impostazioni di Sistema › Suono › Uscita</b>. Quando colleghi gli AirPods o le cuffie e il Mac passa a quelli, Polyfonia li segue. Il canale Mac, a destra, mostra l’uscita in uso e ne regola il volume.</p>
+        <p><b>Un volume per ogni uscita.</b> Polyfonia ricorda il volume di ogni app separatamente per ogni uscita: la musica al 30&#8239;% sugli altoparlanti e al 60&#8239;% sugli AirPods. Quando cambi uscita, ogni app ritrova il volume che le avevi dato su quell’uscita. Su un’uscita mai usata, un’app parte dall’ultimo volume che le hai dato.</p>
+        <p>Alcune uscite, come HDMI, certi monitor e alcune interfacce audio USB, non hanno un volume che il Mac possa regolare: lì il canale Mac scrive “Il Mac non può cambiare il volume di questo dispositivo: usa i suoi tasti.” I fader delle app funzionano lo stesso.</p>
+        <p>Polyfonia 1.0 non manda app diverse su uscite diverse.</p>
+      </div>
+    </details>
+
+    <details id="it-oltre-100">
+      <summary><h3>Un’app può andare oltre il 100&#8239;%?</h3></summary>
+      <div class="answer">
+        <p>Sì. Il fader di ogni app va da 0 a 150&#8239;%; quello del Mac si ferma al 100&#8239;%. Sopra il 100&#8239;% la barra prosegue in arancione e anche la percentuale diventa arancione: è l’amplificazione, per un’app che suona troppo bassa. Al 150&#8239;% il segnale è moltiplicato per 1,5 (circa +3,5&nbsp;dB), e un limitatore morbido arrotonda i picchi più forti invece di lasciarli distorcere.</p>
+        <ul>
+          <li>Al 100&#8239;% il fader si ferma un attimo e, su un trackpad Force Touch, senti un leggero clic. Il clic si spegne in <b>Impostazioni › Pannello › Clic del trackpad</b>.</li>
+          <li>Per tornare al 100&#8239;%: doppio clic sul fader dell’app, oppure fai clic destro sul canale e scegli <b>Torna al 100%</b>.</li>
+          <li>Non ti serve? Spegni <b>Impostazioni › Pannello › Amplifica oltre il 100%</b>: i fader si fermano al 100&#8239;% e le app amplificate tornano al 100&#8239;%.</li>
+          <li>Se suona tutto basso, alza prima il volume del Mac: l’amplificazione serve per l’app che suona più bassa delle altre.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="it-solo">
+      <summary><h3>Come funziona Solo?</h3></summary>
+      <div class="answer">
+        <p>Premi <b>Solo</b> sotto un’app per sentire solo quella: tutte le altre vengono silenziate, anche quelle nascoste, e il tasto diventa giallo. Premilo di nuovo e tornano a suonare esattamente le app che il Solo aveva zittito; quelle che avevi silenziato tu restano mute.</p>
+        <ul>
+          <li><b>Solo</b> su un’altra app sposta il Solo lì.</li>
+          <li>Il Solo ha bisogno di almeno un’altra app tra quelle che Polyfonia vede, mostrata o nascosta.</li>
+          <li>Se chiudi l’app in Solo, il Solo finisce circa 15 secondi dopo e le altre app tornano a suonare.</li>
+          <li>Se esci da Polyfonia durante un Solo, le app che il Solo aveva zittito non restano mute, nemmeno quando riapri Polyfonia.</li>
+          <li>Il tasto altoparlante è un’altra cosa: silenzia solo quell’app.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="it-nascondere">
+      <summary><h3>Posso nascondere un’app?</h3></summary>
+      <div class="answer">
+        <p>Sì. Fai clic destro (o Ctrl-clic) sul suo canale, anche sul fader, e scegli <b>Nascondi questa app</b>. L’app sparisce dal pannello, ma il volume e il muto che le avevi dato restano e continuano a valere.</p>
+        <p>Per rivederla, apri <b>Impostazioni › App nel pannello</b> e accendi il suo interruttore. L’elenco mostra tutte le app che Polyfonia vede adesso e quelle nascoste, e con gli interruttori puoi nascondere o mostrare ognuna.</p>
+        <p>Un’app nascosta mentre era muta resta muta: se non senti un’app, guarda prima lì.</p>
+      </div>
+    </details>
+
+    <details id="it-login">
+      <summary><h3>Come faccio ad aprire Polyfonia al login?</h3></summary>
+      <div class="answer">
+        <p>Attiva <b>Impostazioni › Generali › Apri al login</b> (all’inizio è spento). Da quel momento macOS apre Polyfonia quando accedi, con la sua icona nella barra dei menu.</p>
+        <ul>
+          <li>macOS può chiederti di approvarlo, per esempio se una volta avevi disattivato Polyfonia negli elementi di login. In quel caso Polyfonia apre Impostazioni di Sistema sulla pagina giusta: attiva Polyfonia lì.</li>
+          <li>Puoi controllarlo o toglierlo anche in <b>Impostazioni di Sistema › Generali › Elementi login ed estensioni</b> (su macOS 14: <b>Elementi login</b>).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="it-prova">
+      <summary><h3>Come funzionano la prova gratuita e l’acquisto?</h3></summary>
+      <div class="answer">
+        <p>Polyfonia si scarica gratis. Puoi provarla gratis per 7 giorni con tutte le funzioni, poi un solo acquisto la sblocca. Nessun abbonamento.</p>
+        <p>La prova parte solo quando premi <b>Inizia la prova gratuita</b> in fondo al pannello (oppure <b>Inizia la prova gratuita di 7 giorni</b> in <b>Impostazioni › Acquisto</b>), non quando apri l’app per la prima volta. È un acquisto in-app gratuito: l’App Store ti chiede di confermarlo, senza nessun addebito. Il pulsante si attiva quando hai concesso il permesso audio e un’app è comparsa nel pannello, così non perdi nessun giorno di prova.</p>
+        <p>Finché non avvii la prova, Polyfonia mostra le tue app, ma i loro fader, il muto e il Solo restano bloccati e sbiaditi; il fader del Mac funziona.</p>
+        <ul>
+          <li>Durante la prova il pannello mostra quanti giorni restano.</li>
+          <li>La data di inizio della prova la conserva Apple con il tuo Account Apple: reinstallare Polyfonia non la fa ripartire.</li>
+          <li>Finita la prova, fader, muto e Solo delle app si bloccano e ogni app torna al suo volume normale. Il fader del Mac continua a funzionare, e i tuoi volumi restano salvati per quando sblocchi.</li>
+        </ul>
+        <p><b>Per acquistare</b>, a prova iniziata (o finita), premi <b>Sblocca</b> in fondo al pannello o in <b>Impostazioni › Acquisto</b>. Se vuoi acquistare subito, avvia prima la prova: <b>Sblocca</b> compare all’istante. Il prezzo, nella valuta del tuo paese, è quello della conferma dell’App Store. È un solo acquisto, con gli aggiornamenti 1.x inclusi. Alla fine <b>Impostazioni › Acquisto</b> scrive “Polyfonia è sbloccato. Grazie!”.</p>
+        <p>Se l’acquisto deve approvarlo un genitore (Chiedi di acquistare), Polyfonia scrive che l’acquisto è in attesa di approvazione, e si sblocca appena il genitore lo approva.</p>
+      </div>
+    </details>
+
+    <details id="it-ripristino">
+      <summary><h3>Come ripristino l’acquisto su un Mac nuovo?</h3></summary>
+      <div class="answer">
+        <ol>
+          <li>Sul Mac nuovo, accedi all’App Store con l’Account Apple con cui hai acquistato Polyfonia.</li>
+          <li>Scarica Polyfonia (il download è gratis) e aprila.</li>
+          <li>Di solito lo sblocco viene riconosciuto da solo: <b>Impostazioni › Acquisto</b> scrive “Polyfonia è sbloccato. Grazie!”.</li>
+          <li>Se non succede, premi <b>Ripristina acquisti</b> in <b>Impostazioni › Acquisto</b> e, se macOS lo chiede, accedi.</li>
+        </ol>
+        <p>Se Polyfonia scrive “Nessun acquisto precedente trovato per questo Account Apple.”, controlla che l’App Store usi l’Account Apple con cui hai acquistato, poi riprova.</p>
+        <p>Volumi e impostazioni restano su ogni Mac, non nell’acquisto: arrivano sul Mac nuovo solo se trasferisci i dati con Assistente Migrazione. Nemmeno la prova gratuita riparte su un Mac nuovo.</p>
+      </div>
+    </details>
+
+    <details id="it-rimborsi">
+      <summary><h3>Come chiedo un rimborso?</h3></summary>
+      <div class="answer">
+        <p>I pagamenti e i rimborsi dell’App Store li gestisce Apple: noi non possiamo fare rimborsi e non vediamo mai i tuoi dati di pagamento. Per chiedere un rimborso ad Apple:</p>
+        <ol>
+          <li>Vai su <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> e accedi con il tuo Account Apple.</li>
+          <li>Scegli <b>Vorrei</b>, poi <b>Richiedere un rimborso</b>.</li>
+          <li>Scegli il motivo e l’acquisto di Polyfonia, poi invia.</li>
+        </ol>
+        <p>Apple dice di attendere da 24 a 48 ore per un aggiornamento. Se Apple approva il rimborso, Polyfonia non è più sbloccata; puoi riacquistarla quando vuoi. La prova gratuita non costa niente, quindi non c’è niente da rimborsare. Nei paesi e nelle aree con leggi a tutela dei consumatori, mantieni i diritti che quelle leggi ti danno.</p>
+        <p>Guida di Apple: <a href="https://support.apple.com/it-it/118223">richiedere un rimborso per app o contenuti acquistati da Apple</a>.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <p class="after-faq">Non hai trovato la risposta? Scrivi a <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>.</p>
+</section>
+
+<section class="sec" id="it-pannello" aria-labelledby="it-pannello-h">
+  <h2 id="it-pannello-h">Dove si trova cosa</h2>
+  <p class="intro">Clicca l’icona di Polyfonia nella barra dei menu per aprire il pannello. Ogni app che suona ha il suo canale; il Mac è a destra.</p>
+  <figure class="panelshot">
+    <img src="media/panel.jpg" width="1000" height="918" loading="lazy" decoding="async"
+         alt="Il pannello di Polyfonia. In alto, il nome Polyfonia e, a destra, il pulsante …. Quattro canali di app, ognuno con la percentuale, un fader verticale, l’icona e il nome dell’app, un tasto altoparlante e un tasto Solo: Music al 60&#8239;% e Safari al 100&#8239;%; FaceTime al 125&#8239;%, con la percentuale e la parte alta del fader in arancione; Podcasts al 40&#8239;%, muta, con il tasto altoparlante su un cerchio color corallo e il fader grigio. Le barrette sotto le percentuali di Music e FaceTime dicono che stanno suonando. A destra, dopo una linea sottile, il canale del Mac: MacBook Air al 50&#8239;%, con il suo tasto altoparlante.">
+  </figure>
+  <dl class="legend">
+    <div><dt>Fader e percentuale</dt><dd>Trascina il fader o scorri sopra di esso. Doppio clic sul fader di un’app per tornare al 100&#8239;%. Sopra il 100&#8239;% la barra prosegue in arancione e anche la percentuale diventa arancione.</dd></div>
+    <div><dt>Tre barrette</dt><dd>Sotto la percentuale: l’app sta suonando adesso.</dd></div>
+    <div><dt>Tasto altoparlante</dt><dd>Silenzia quell’app. Su un cerchio color corallo, con il fader grigio, l’app è muta.</dd></div>
+    <div><dt>Solo</dt><dd>Fa sentire solo quell’app. È giallo finché è attivo.</dd></div>
+    <div><dt>Mac</dt><dd>A destra, dopo una linea sottile: il volume dell’uscita in uso, qui un MacBook Air.</dd></div>
+    <div><dt>Il pulsante …</dt><dd>In alto a destra, con <b>Impostazioni…</b>, <b>Informazioni su Polyfonia</b> ed <b>Esci da Polyfonia</b>.</dd></div>
+    <div><dt>Clic destro</dt><dd>Clic destro (o Ctrl-clic) sul canale di un’app: <b>Torna al 100%</b> e <b>Nascondi questa app</b>.</dd></div>
+  </dl>
+</section>
+
+<section class="sec" id="it-scrivici" aria-labelledby="it-scrivici-h">
+  <h2 id="it-scrivici-h">Come scriverci</h2>
+  <p>Scrivi a <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>, in italiano o in inglese. Raccontaci quali app stavano suonando, cosa hai fatto e cosa è successo, e se avevi appena cambiato uscita, per esempio collegando gli AirPods.</p>
+  <h3>Aggiungi il testo di diagnostica</h3>
+  <p>Se qualcosa non funziona, il testo di diagnostica ci aiuta a trovare la causa. In Polyfonia apri <b>Impostazioni › Assistenza</b> e copia le informazioni diagnostiche con il pulsante che trovi lì, poi incollale nell’email con Comando-V.</p>
+  <p>Contiene le versioni di Polyfonia e di macOS, lo stato del permesso audio e della prova o dell’acquisto, la scorciatoia da tastiera e se “Apri al login” è attivo, il tipo di uscita audio (integrata, Bluetooth, USB…) senza il suo nome, i nomi e gli identificativi delle app che usano l’audio, con i loro volumi e alcuni dati tecnici sull’audio, e i messaggi d’errore recenti. Non contiene mai audio. Finisce solo negli Appunti: leggilo prima di mandarlo e togli le righe che preferisci non condividere.</p>
+  <p>Non ci servono mai le tue password né i tuoi dati di pagamento: per favore non mandarceli. L’<a href="privacy.html#it-email">informativa sulla privacy</a> spiega cosa succede alle email che ci mandi.</p>
+</section>
+
+<section class="sec" id="it-requisiti" aria-labelledby="it-requisiti-h">
+  <h2 id="it-requisiti-h">Requisiti e acquisto</h2>
+  <dl class="facts">
+    <!-- se il minimo sale a macOS 15.0, cambiarlo qui e nella parte inglese -->
+    <div><dt>Requisiti</dt><dd>macOS 14.2 o successivo, su Mac con Apple silicon o Intel.</dd></div>
+    <div><dt>Prezzo</dt><dd>Prova gratis per 7 giorni, poi un solo acquisto. Nessun abbonamento.</dd></div>
+    <div><dt>Lingue</dt><dd>Italiano e inglese.</dd></div>
+    <div><dt>Privacy</dt><dd>Polyfonia non ha accesso a internet e non registra mai l’audio; gli acquisti passano dall’App Store. <a href="privacy.html#it">Informativa sulla privacy</a></dd></div>
+  </dl>
+</section>
+
+
+</div>
+</div>
+
+</main>
+
+<footer class="foot l-en">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="index.html">Polyfonia</a></li>
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li><a href="press.html">Press</a></li>
+      <li><a href="#it" hreflang="it" lang="it">Italiano</a></li>
+    </ul>
+    <p>© 2026 Armando Maggiore · Polyfonia is not affiliated with or endorsed by Apple Inc.</p>
+    <p>Apple, AirPods, FaceTime, Force Touch, Mac, MacBook Air, macOS, Safari and Spotlight are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Intel is a trademark of Intel Corporation or its subsidiaries.</p>
+  </div>
+</footer>
+
+<footer class="foot l-it" lang="it">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="index.html#it">Polyfonia</a></li>
+      <li><a href="privacy.html#it">Informativa sulla privacy</a></li>
+      <li><a href="press.html#it">Stampa</a></li>
+      <li><a href="#en" hreflang="en" lang="en">English</a></li>
+    </ul>
+    <p>© 2026 Armando Maggiore · Polyfonia non è affiliata ad Apple Inc. né approvata da Apple.</p>
+    <p>Apple, AirPods, FaceTime, Force Touch, Mac, MacBook Air, macOS, Safari e Spotlight sono marchi di Apple Inc., registrati negli Stati Uniti e in altri paesi e regioni. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri paesi e regioni. Intel è un marchio di Intel Corporation o delle sue consociate.</p>
+  </div>
+</footer>
+
+<script>
+  /* Small touches; the page reads fine without them.
+     1. A link to one question (support.html#solo, support.html#it-prova…) opens that answer.
+     2. Printing shows every answer, not only the open ones, and puts the questions back as they were afterwards.
+     3. The tab title and the page language follow the half on screen (the language switch itself is pure CSS). */
+  (function () {
+    function openTarget() {
+      var id = location.hash.slice(1), el = id && document.getElementById(id);
+      for (var n = el; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true;
+    }
+    window.addEventListener('hashchange', openTarget);
+    openTarget();
+    var wasOpen = null;
+    window.addEventListener('beforeprint', function () {
+      var all = document.querySelectorAll('details');
+      wasOpen = [];
+      for (var i = 0; i < all.length; i++) { wasOpen.push(all[i].open); all[i].open = true; }
+    });
+    window.addEventListener('afterprint', function () {
+      var all = document.querySelectorAll('details');
+      if (wasOpen && wasOpen.length === all.length) for (var i = 0; i < all.length; i++) all[i].open = wasOpen[i];
+      wasOpen = null;
+    });
+
+    var title = document.querySelector('title'), en = document.getElementById('en'), it = document.getElementById('it');
+    var titleIt = title && title.getAttribute('data-title-it'), titleEn = title && title.textContent;
+    if (titleIt && en && it && window.getComputedStyle) {
+      var syncLang = function () {
+        var italian = getComputedStyle(it).display !== 'none' && getComputedStyle(en).display === 'none';
+        document.documentElement.lang = italian ? 'it' : 'en';
+        document.title = italian ? titleIt : titleEn;
+      };
+      window.addEventListener('hashchange', syncLang);
+      window.addEventListener('pageshow', syncLang);
+      syncLang();
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-it="Polyfonia – Informativa sulla privacy">Polyfonia – Privacy Policy</title>
+<meta name="description" content="Polyfonia collects no data: it has no internet access and never records sound. The privacy policy, in English and Italian.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)">
+<style>
+  /* The palette of the store pictures ("pro-nero"): black, off-white type, grey for what comes second.
+     The page has no colour of its own: colour comes only from the app, its icon and its cobalt
+     (the Mac's own fader, the app's focus ring). Light mode is the same page on the warm off-white of the home page. */
+  :root {
+    color-scheme: dark light;
+    --bg: #000000;
+    --head: #f2f1ee; --text: #d8d7d3; --text-2: #b8b7b2; --muted: #9c9b97;
+    --rule: rgba(255,255,255,0.13); --underline: rgba(255,255,255,0.36);
+    --card: rgba(255,255,255,0.045); --chip: rgba(255,255,255,0.11);
+    --accent: #4d8cff;
+    --nav-bg: rgba(0,0,0,0.74);
+    --glow: 1;
+    --icon-shadow: drop-shadow(0 10px 24px rgba(0,0,0,0.6));
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f4f1;
+      --head: #1d1d1f; --text: #2c2c2a; --text-2: #4a4946; --muted: #6a6966;
+      --rule: rgba(0,0,0,0.12); --underline: rgba(0,0,0,0.30);
+      --card: rgba(255,255,255,0.72); --chip: rgba(0,0,0,0.06);
+      --accent: #2f6cdb;
+      --nav-bg: rgba(245,244,241,0.82);
+      --glow: 0;
+      --icon-shadow: drop-shadow(0 8px 18px rgba(0,0,0,0.18));
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 1.0625rem/1.62 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+  }
+  h1, h2, .facts dt { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  [id] { scroll-margin-top: 72px; }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--underline); }
+  a:hover { text-decoration-color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: 12px; top: -200px; z-index: 50; padding: 8px 14px; border-radius: 10px;
+          background: var(--head); color: var(--bg); font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Language switch without JavaScript, as on the other pages: English by default, Italian when the
+     address ends in #it (or any anchor inside the Italian text). Without :has() both languages stack. */
+  @supports selector(:has(a)) {
+    .l-it { display: none; }
+    body:has(.l-it:target, .l-it :target) .l-en { display: none; }
+    body:has(.l-it:target, .l-it :target) .l-it { display: block; }
+  }
+
+  /* navigation: sticky only where the language switch works (otherwise two bars would stack at the top) */
+  .nav { position: relative; z-index: 10; background: var(--nav-bg); border-bottom: 1px solid var(--rule);
+         -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+  @supports selector(:has(a)) { .nav { position: sticky; top: 0; } }
+  .nav .bar { max-width: 1120px; margin: 0 auto; padding: 8px 20px; min-height: 56px;
+              display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; }
+  @media (max-width: 480px) { .wrap, .nav .bar { padding-left: 16px; padding-right: 16px; } }
+  .brandlink { display: inline-flex; align-items: center; gap: 10px; color: var(--head); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+  .brandlink img { width: 28px; height: 28px; display: block; }
+  .nav ul { display: flex; align-items: center; gap: 18px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+  .nav ul a { color: var(--text-2); text-decoration: none; }
+  .nav ul a:hover { color: var(--head); }
+  .langsw { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; }
+  .langsw a, .langsw span { display: block; padding: 3px 10px; border-radius: 999px; }
+  .langsw span { background: var(--chip); color: var(--head); }
+  .nav .langsw a { color: var(--muted); }
+  .nav .langsw a:hover { color: var(--head); }
+  /* the narrowest phones (320 points): the icon alone, the name kept for screen readers */
+  @media (max-width: 340px) {
+    .brandlink span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .nav ul { gap: 12px; }
+  }
+
+  /* opening: the icon sits in a faint light of its own three colours, like the panel in the store pictures */
+  .hero { position: relative; z-index: 0; padding-top: clamp(44px, 10vw, 104px); }
+  .mark { position: relative; display: inline-block; }
+  .mark::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+                  left: -40px; right: -40px; top: -28px; bottom: -38px; opacity: var(--glow);
+                  background: radial-gradient(closest-side at 28% 62%, rgba(245,102,92,0.28), transparent),
+                              radial-gradient(closest-side at 50% 70%, rgba(77,199,128,0.22), transparent),
+                              radial-gradient(closest-side at 72% 62%, rgba(72,148,245,0.28), transparent);
+                  filter: blur(14px); }
+  @media (forced-colors: active) { .mark::before { display: none; } }
+  .appicon { display: block; width: 64px; height: 64px; margin-left: -3px; filter: var(--icon-shadow); }
+  .eyebrow, .toc-title { margin: 0; color: var(--muted); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero .eyebrow { margin-top: 24px; margin-bottom: 0; }
+  h1 { margin: 10px 0 0; color: var(--head); font-weight: 600; font-size: clamp(2.25rem, 8.4vw, 4rem);
+       line-height: 1.05; letter-spacing: -0.032em; text-wrap: balance; }
+  .hero .lede { margin: 18px 0 0; max-width: 34em; color: var(--text-2); font-size: clamp(1.125rem, 3.1vw, 1.3125rem);
+          line-height: 1.45; letter-spacing: -0.008em; text-wrap: pretty; }
+  .hero .meta { margin: 18px 0 0; color: var(--muted); font-size: 0.9375rem; }
+
+  /* the four facts, ruled like the list in the fifth store picture */
+  .facts { margin: clamp(36px, 7vw, 56px) 0 0; display: grid; grid-template-columns: 1fr; column-gap: 40px; }
+  .facts > div { border-top: 1px solid var(--rule); padding: 16px 0 18px; }
+  .facts dt { color: var(--head); font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.014em; }
+  .facts dd { margin: 3px 0 0; color: var(--muted); line-height: 1.45; }
+
+  /* contents */
+  .toc { margin: clamp(28px, 6vw, 44px) 0 0; padding: 18px 22px 14px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card); }
+  .toc .toc-title { margin-bottom: 6px; }
+  .toc ul { margin: 0; padding: 0; list-style: none; }
+  .toc li { break-inside: avoid; }
+  .toc a { display: inline-block; padding: 5px 0; color: var(--text); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+
+  /* the policy */
+  .doc section { margin-top: clamp(40px, 8vw, 64px); padding-top: clamp(28px, 6vw, 40px); border-top: 1px solid var(--rule); }
+  .doc h2 { margin: 0 0 14px; color: var(--head); font-weight: 600; font-size: clamp(1.4rem, 4.2vw, 1.75rem);
+            line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+  .doc p { margin: 0 0 14px; text-wrap: pretty; }
+  .doc section ul { margin: 0 0 14px; padding-left: 1.25em; }
+  .doc section li { margin: 8px 0; padding-left: 0.2em; }
+  .doc li::marker { color: var(--muted); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--chip); white-space: nowrap; }
+  .contact { margin: 18px 0; padding: 18px 22px; border: 1px solid var(--rule); border-radius: 16px; background: var(--card);
+             font-style: normal; line-height: 1.55; overflow-wrap: anywhere; }
+  .contact > * { display: block; }
+  .contact strong { color: var(--head); font-weight: 600; }
+  .contact a { width: fit-content; max-width: 100%; }
+  .terms { margin: 18px 0 0; }
+  .terms > div { border-top: 1px solid var(--rule); padding: 14px 0; }
+  .terms dt { color: var(--head); font-weight: 600; }
+  .terms dd { margin: 2px 0 0; }
+
+  /* footer */
+  .foot { margin-top: clamp(64px, 12vw, 112px); padding: 28px 0 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+  .foot p { margin: 0 0 6px; }
+  .foot ul { display: flex; flex-wrap: wrap; margin: 0 0 14px; padding: 0; list-style: none; }
+  .foot li + li::before { content: "·"; content: "·" / ""; margin: 0 9px; }
+  .foot a { color: var(--text-2); }
+
+  @media (min-width: 600px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .toc ul { columns: 2; column-gap: 32px; }
+    .terms > div { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: 24px; }
+    .terms dd { margin: 0; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --head: #000; --text: #1a1a1a; --text-2: #333; --muted: #555;
+            --rule: #ccc; --underline: #999; --card: transparent; --chip: #eee; --glow: 0; --icon-shadow: none; }
+    body { background: #fff; font-size: 11pt; }
+    .nav, .toc, .skip { display: none !important; }
+    .doc a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip l-en" href="#en">Skip to content</a>
+<a class="skip l-it" lang="it" href="#it">Vai al contenuto</a>
+
+<!-- ===================== ENGLISH ===================== -->
+<nav class="nav l-en" aria-label="Main">
+  <div class="bar">
+    <a class="brandlink" href="index.html"><img src="icon.png" alt="" width="28" height="28"><span>Polyfonia</span></a>
+    <ul role="list">
+      <li><a href="support.html">Support</a></li>
+      <li><span class="langsw"><span aria-current="true">EN</span><a href="#it" hreflang="it" lang="it" aria-label="Italiano">IT</a></span></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== ITALIANO ===================== -->
+<nav class="nav l-it" lang="it" aria-label="Principale">
+  <div class="bar">
+    <a class="brandlink" href="index.html#it"><img src="icon.png" alt="" width="28" height="28"><span>Polyfonia</span></a>
+    <ul role="list">
+      <li><a href="support.html#it">Assistenza</a></li>
+      <li><span class="langsw"><a href="#en" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="true">IT</span></span></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== ENGLISH ===================== -->
+<article class="doc l-en" id="en" aria-labelledby="en-title">
+<div class="wrap">
+
+<header class="hero">
+  <span class="mark"><img class="appicon" src="icon.png" alt="" width="64" height="64"></span>
+  <p class="eyebrow">Privacy Policy</p>
+  <h1 id="en-title">Polyfonia collects no data.</h1>
+  <p class="lede">It has no internet access and never records sound. What it remembers (your volumes, your preferences and the state of your trial or purchase) stays on your Mac.</p>
+  <p class="meta">Last updated <time datetime="2026-11-13">November 13, 2026</time></p>
+</header>
+
+<dl class="facts">
+  <div><dt>No data collected</dt><dd>Polyfonia sends nothing to us. Purchases go through the App Store.</dd></div>
+  <div><dt>Sound never recorded</dt><dd>It is processed in memory, only to change its volume.</dd></div>
+  <div><dt>No internet access</dt><dd>Polyfonia has no permission to use the network.</dd></div>
+  <div><dt>No tracking</dt><dd>No ads, no analytics in the app, no accounts.</dd></div>
+</dl>
+
+<nav class="toc" aria-labelledby="en-toc">
+  <p class="toc-title" id="en-toc">On this page</p>
+  <ul role="list">
+    <li><a href="#who">Who is responsible</a></li>
+    <li><a href="#sound">Sound, processed in memory</a></li>
+    <li><a href="#on-your-mac">What stays on your Mac</a></li>
+    <li><a href="#purchases">Purchases and the free trial</a></li>
+    <li><a href="#never">What Polyfonia never does</a></li>
+    <li><a href="#email">Support by email</a></li>
+    <li><a href="#website">This website</a></li>
+    <li><a href="#rights">Your rights</a></li>
+    <li><a href="#children">Children</a></li>
+    <li><a href="#changes">Changes to this policy</a></li>
+  </ul>
+</nav>
+
+<section id="who" aria-labelledby="who-h">
+  <h2 id="who-h">Who is responsible</h2>
+  <p>Polyfonia is published on the Mac App Store by the holder of its Apple developer account, who is responsible for the personal data described in this policy (the “controller” under the EU General Data Protection Regulation, GDPR). In this policy, “we” and “us” mean:</p>
+  <address class="contact">
+    <strong>Armando Maggiore</strong>
+    <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>
+  </address>
+  <p>It is the same name you see as the seller on Polyfonia’s page in the Mac App Store. For any question about your privacy, write to the address above.</p>
+</section>
+
+<section id="sound" aria-labelledby="sound-h">
+  <h2 id="sound-h">Sound: processed in memory, never recorded</h2>
+  <p>To change the volume of other apps, Polyfonia needs the macOS permission for “System Audio Recording”, which macOS asks you to grant. With it, the sound of each app passes through Polyfonia, in your Mac’s memory, only so that its volume can be changed (above 100%, a limiter also softens the loudest peaks). Then it goes straight on to your speakers or headphones. It is never recorded, saved, transcribed or sent anywhere.</p>
+  <p>To draw its panel, Polyfonia also sees which apps are playing sound, with their names and icons, and which audio output is in use. This too stays on your Mac: what Polyfonia saves of it is listed in the next section.</p>
+  <p>You stay in control. Quit Polyfonia and sound no longer passes through it. On macOS 15 and later you can also turn the permission off at any time in System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording; Polyfonia then simply stops changing volumes.</p>
+</section>
+
+<section id="on-your-mac" aria-labelledby="on-your-mac-h">
+  <h2 id="on-your-mac-h">What stays on your Mac</h2>
+  <p>Polyfonia keeps a few things in its own settings, inside the private folder that the App Sandbox gives it on your Mac:</p>
+  <ul>
+    <li>the volume and mute of the apps you adjust, remembered separately for each audio output (under the identifiers of the app and of the output);</li>
+    <li>your preferences: theme, size, trackpad click, boost, fader color, menu bar icon, keyboard shortcut and Dock icon;</li>
+    <li>the apps you keep out of the panel, with their names;</li>
+    <li>the list of apps that Solo silenced, so that pressing Solo again brings back exactly those apps, even after a restart;</li>
+    <li>the state of your trial and purchase (when the trial started, how much of it has passed and whether Polyfonia is unlocked), so that it also works offline;</li>
+    <li>a few technical markers, for example whether you have already seen the welcome window.</li>
+  </ul>
+  <p>If you turn on Open at login, macOS keeps that choice in its own list of login items. And like other apps, Polyfonia writes short technical messages to the macOS system log, for example when it cannot adjust an app; macOS keeps them on your Mac for a limited time, then deletes them.</p>
+  <p>Polyfonia never sends any of this anywhere, and we cannot see it, unless you choose to send us the diagnostic text described under <a href="#email">Support by email</a>. If you back up your Mac, for example with Time Machine, the backup includes it like the rest of your files.</p>
+  <p>To delete it: in Polyfonia’s Settings › Volumes, “Reset all apps to 100%” forgets every volume it remembers. To remove everything, quit Polyfonia and move it to the Trash; then, in the Finder, choose Go › Go to Folder…, type <code>~/Library/Containers</code> and move the Polyfonia folder to the Trash. Your trial and your purchase are not lost: Apple keeps them with your Apple Account.</p>
+</section>
+
+<section id="purchases" aria-labelledby="purchases-h">
+  <h2 id="purchases-h">Purchases and the free trial</h2>
+  <p>Polyfonia is free to try for 7&nbsp;days, then a one-time purchase unlocks it. Both are in-app purchases made through the Mac App Store: the trial starts only when you press “Start free trial” (a free in-app purchase), not when you first open the app. Apple handles them, payment and refunds included, as an independent controller under its own terms: see <a href="https://www.apple.com/legal/privacy/">Apple’s Privacy Policy</a>. Polyfonia itself has no internet access: macOS talks to the App Store on its behalf.</p>
+  <p>We never see your name, your Apple Account, your email address or your payment details. Of what the App Store tells it, Polyfonia uses only what it needs to show the trial and the purchase: their price, whether they are active, refunded or waiting for approval, and when the trial started.</p>
+  <p>Apple gives us aggregated figures, such as the number of downloads and purchases by country, which do not identify anyone. If you have chosen to share analytics with app developers (System Settings › Privacy &amp; Security › Analytics &amp; Improvements), Apple may also share with us crash reports and usage statistics that do not identify you. We use them only to fix problems and improve Polyfonia.</p>
+  <p>If you review Polyfonia on the App Store, we can read your review and the nickname you chose, as anyone can, and we may reply there (our legitimate interest in answering feedback, Article&nbsp;6(1)(f) GDPR).</p>
+</section>
+
+<section id="never" aria-labelledby="never-h">
+  <h2 id="never-h">What Polyfonia never does</h2>
+  <ul>
+    <li>Connect to the internet. Its App Sandbox has no network permission, so it cannot connect even by mistake.</li>
+    <li>Record, save, transcribe or send sound.</li>
+    <li>Use the microphone or the camera, or record your screen.</li>
+    <li>Read what you type in other apps. For the keyboard shortcut, macOS tells Polyfonia only that the shortcut was pressed.</li>
+    <li>Access your files, contacts, photos or location.</li>
+    <li>Show ads, contain analytics or crash-reporting tools, or track you across apps and websites.</li>
+    <li>Contain code from other companies: it is built only with Apple’s own frameworks, with no third-party SDKs.</li>
+    <li>Ask you for an account, your name or your email address.</li>
+  </ul>
+  <p>And we never sell personal data or share it for advertising.</p>
+</section>
+
+<section id="email" aria-labelledby="email-h">
+  <h2 id="email-h">Support by email</h2>
+  <p>Writing to us is optional. If you do, we receive what you send: your email address, your name if your email app adds it, your message and any attachments.</p>
+  <p>A useful attachment is the diagnostic text that Polyfonia copies when you choose Settings › Support › Copy diagnostic info. It contains the versions of Polyfonia and macOS; the state of the audio permission and of the trial or purchase; the keyboard shortcut and whether Open at login is on; the kind of audio output (built-in, Bluetooth, USB…), without its name; the names and identifiers of the apps that use sound, with their volumes and a few technical audio figures; and recent error messages. It contains no audio, no device names, no file paths, no window titles and no account data. It goes only to your clipboard, and reaches us only if you paste it into a message: read it first, and delete any line you would rather not send.</p>
+  <dl class="terms">
+    <div><dt>Why</dt><dd>Only to answer you and solve your problem. We never use your address for newsletters or advertising.</dd></div>
+    <div><dt>Legal basis</dt><dd>Your request (Article&nbsp;6(1)(b) GDPR) and our legitimate interest in answering the messages we receive (Article&nbsp;6(1)(f) GDPR).</dd></div>
+    <div><dt>How long</dt><dd>Only as long as needed to answer you and to follow up on the same question. Then we delete your emails, unless the law requires us to keep them longer.</dd></div>
+    <div><dt>Who else</dt><dd>Nobody, except the company that provides our mailbox, which stores and delivers our email under its own terms and privacy policy. If it stores messages outside the European Economic Area, the transfer is covered by an adequacy decision of the European Commission or by the Commission’s standard contractual clauses.</dd></div>
+  </dl>
+</section>
+
+<section id="website" aria-labelledby="website-h">
+  <h2 id="website-h">This website</h2>
+  <p>These pages use no cookies, no analytics, no advertising and no forms, and they load nothing from other websites: no fonts, no scripts, no trackers. The film and the pictures are part of these pages too. They are hosted by GitHub (GitHub Pages): when you open a page, GitHub receives your IP address, as every website host does, and keeps it in its logs for security; we do not receive these logs. GitHub is based in the United States and handles this data under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>. For data that leaves the European Union, GitHub is certified under the EU–U.S. Data Privacy Framework, which the European Commission has found adequate, and also uses the Commission’s standard contractual clauses. On our side, the legal basis is our legitimate interest in offering a website that works and is secure (Article&nbsp;6(1)(f) GDPR).</p>
+  <p>The links to these pages inside Polyfonia open them in your web browser: Polyfonia itself does not load them. Links to other websites, such as the Mac App Store, take you to those sites, which have their own privacy policies.</p>
+</section>
+
+<section id="rights" aria-labelledby="rights-h">
+  <h2 id="rights-h">Your rights</h2>
+  <p>Polyfonia never sends us its sound or its settings, so we hold nothing about them that we could show you, correct or delete: they are only on your Mac, under your control. A diagnostic text you paste into an email becomes part of that email.</p>
+  <p>For the emails you send us, you have the right to access them, to have them corrected or deleted, to restrict or object to their use, and to receive them in a portable format. Write to <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>: we answer within one month, free of charge. We never make automated decisions about you or build profiles.</p>
+  <p>For your purchases and your Apple Account, ask Apple, which holds that data.</p>
+  <p>You can also lodge a complaint with a data protection authority, in particular in the EU country where you live or work or where you believe your rights were infringed. In Italy, it is the <a href="https://www.garanteprivacy.it/" hreflang="it" lang="it">Garante per la protezione dei dati personali</a>.</p>
+</section>
+
+<section id="children" aria-labelledby="children-h">
+  <h2 id="children-h">Children</h2>
+  <p>Polyfonia collects no data from anyone, children included, and we do not knowingly collect personal data from children. If a child writes to us, we use the message only to answer; a parent or guardian can ask us at any time to delete it.</p>
+</section>
+
+<section id="changes" aria-labelledby="changes-h">
+  <h2 id="changes-h">Changes to this policy</h2>
+  <p>If this policy changes, the new version will be on this page with a new date. If a future version of Polyfonia were to handle data differently, we would update this policy before releasing that version and say so in its update notes.</p>
+</section>
+
+</div>
+</article>
+
+<!-- ===================== ITALIANO ===================== -->
+<article class="doc l-it" id="it" lang="it" aria-labelledby="it-title">
+<div class="wrap">
+
+<header class="hero">
+  <span class="mark"><img class="appicon" src="icon.png" alt="" width="64" height="64"></span>
+  <p class="eyebrow">Informativa sulla privacy</p>
+  <h1 id="it-title">Polyfonia non raccoglie alcun dato.</h1>
+  <p class="lede">Non ha accesso a internet e non registra mai l’audio. Quello che ricorda (i volumi, le preferenze e lo stato della prova o dell’acquisto) resta sul tuo Mac.</p>
+  <p class="meta">Ultimo aggiornamento: <time datetime="2026-11-13">13 novembre 2026</time></p>
+</header>
+
+<dl class="facts">
+  <div><dt>Nessun dato raccolto</dt><dd>Polyfonia non ci invia niente. Gli acquisti passano dall’App Store.</dd></div>
+  <div><dt>Audio mai registrato</dt><dd>Viene elaborato in memoria, solo per cambiarne il volume.</dd></div>
+  <div><dt>Nessun accesso a internet</dt><dd>Polyfonia non ha il permesso di usare la rete.</dd></div>
+  <div><dt>Nessun tracciamento</dt><dd>Niente pubblicità, nessuno strumento di analisi nell’app, nessun account.</dd></div>
+</dl>
+
+<nav class="toc" aria-labelledby="it-toc">
+  <p class="toc-title" id="it-toc">In questa pagina</p>
+  <ul role="list">
+    <li><a href="#it-chi">Titolare del trattamento</a></li>
+    <li><a href="#it-audio">L’audio, elaborato in memoria</a></li>
+    <li><a href="#it-mac">Cosa resta sul tuo Mac</a></li>
+    <li><a href="#it-acquisti">Acquisti e prova gratuita</a></li>
+    <li><a href="#it-mai">Cosa Polyfonia non fa mai</a></li>
+    <li><a href="#it-email">Assistenza via email</a></li>
+    <li><a href="#it-sito">Questo sito</a></li>
+    <li><a href="#it-diritti">I tuoi diritti</a></li>
+    <li><a href="#it-minori">Minori</a></li>
+    <li><a href="#it-modifiche">Modifiche a questa informativa</a></li>
+  </ul>
+</nav>
+
+<section id="it-chi" aria-labelledby="it-chi-h">
+  <h2 id="it-chi-h">Titolare del trattamento</h2>
+  <p>Polyfonia è pubblicata sul Mac App Store dall’intestatario del suo account sviluppatore Apple, che è il titolare del trattamento dei dati personali descritti in questa informativa, secondo il Regolamento generale sulla protezione dei dati dell’Unione europea (GDPR). In questa informativa “noi” indica:</p>
+  <address class="contact">
+    <strong>Armando Maggiore</strong>
+    <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>
+  </address>
+  <p>È lo stesso nome che vedi come venditore nella pagina di Polyfonia sul Mac App Store. Per qualsiasi domanda sulla tua privacy, scrivi all’indirizzo qui sopra.</p>
+</section>
+
+<section id="it-audio" aria-labelledby="it-audio-h">
+  <h2 id="it-audio-h">L’audio: elaborato in memoria, mai registrato</h2>
+  <p>Per cambiare il volume delle altre app, Polyfonia ha bisogno del permesso di macOS per la “Registrazione audio di sistema”, che macOS ti chiede di concedere. Con questo permesso il suono di ogni app passa da Polyfonia, nella memoria del tuo Mac, solo per cambiarne il volume (sopra il 100&#8239;% un limitatore ammorbidisce anche i picchi più forti). Poi prosegue dritto verso gli altoparlanti o le cuffie. Non viene mai registrato, salvato, trascritto né inviato da nessuna parte.</p>
+  <p>Per disegnare il pannello, Polyfonia vede anche quali app stanno suonando, con il loro nome e la loro icona, e quale uscita audio è in uso. Anche questo resta sul tuo Mac: quello che Polyfonia ne salva è elencato nella sezione qui sotto.</p>
+  <p>Decidi tu. Se chiudi Polyfonia, il suono non passa più da lei. Da macOS 15 in poi puoi anche togliere il permesso quando vuoi in Impostazioni di Sistema › Privacy e sicurezza › Registrazione schermo e audio di sistema: Polyfonia smette semplicemente di cambiare i volumi.</p>
+</section>
+
+<section id="it-mac" aria-labelledby="it-mac-h">
+  <h2 id="it-mac-h">Cosa resta sul tuo Mac</h2>
+  <p>Polyfonia conserva poche cose nelle sue impostazioni, dentro la cartella riservata che la sandbox di macOS le assegna sul tuo Mac:</p>
+  <ul>
+    <li>il volume e il muto delle app che regoli, ricordati separatamente per ogni uscita audio (con gli identificativi dell’app e dell’uscita);</li>
+    <li>le tue preferenze: tema, dimensione, clic del trackpad, amplificazione, colore dei fader, icona nella barra dei menu, scorciatoia da tastiera e icona nel Dock;</li>
+    <li>le app che tieni fuori dal pannello, con il loro nome;</li>
+    <li>l’elenco delle app zittite da Solo, perché ripremendo Solo tornino esattamente quelle, anche dopo un riavvio;</li>
+    <li>lo stato della prova e dell’acquisto (quando è iniziata la prova, quanto tempo è già trascorso e se Polyfonia è sbloccata), così funziona anche senza connessione;</li>
+    <li>qualche indicatore tecnico, per esempio se hai già visto la finestra di benvenuto.</li>
+  </ul>
+  <p>Se attivi “Apri al login”, è macOS a ricordare questa scelta, nel suo elenco degli elementi di login. E come le altre app, Polyfonia scrive brevi messaggi tecnici nel registro di sistema di macOS, per esempio quando non riesce a regolare un’app: macOS li tiene sul tuo Mac per un periodo limitato, poi li cancella.</p>
+  <p>Polyfonia non invia mai niente di tutto questo, e noi non possiamo vederlo, a meno che non sia tu a mandarci il testo di diagnostica descritto in <a href="#it-email">Assistenza via email</a>. Se fai il backup del Mac, per esempio con Time Machine, il backup lo include come il resto dei tuoi file.</p>
+  <p>Per cancellarlo: nelle Impostazioni di Polyfonia, in Volumi, “Riporta tutte le app al 100%” dimentica tutti i volumi che ricorda. Per togliere tutto, chiudi Polyfonia e spostala nel Cestino; poi, nel Finder, scegli Vai › Vai alla cartella…, scrivi <code>~/Library/Containers</code> e sposta nel Cestino la cartella Polyfonia. La prova e l’acquisto non si perdono: li conserva Apple, con il tuo Account Apple.</p>
+</section>
+
+<section id="it-acquisti" aria-labelledby="it-acquisti-h">
+  <h2 id="it-acquisti-h">Acquisti e prova gratuita</h2>
+  <p>Polyfonia si prova gratis per 7&nbsp;giorni, poi si sblocca con un solo acquisto. Sono entrambi acquisti in-app fatti tramite il Mac App Store: la prova parte solo quando premi “Inizia la prova gratuita” (un acquisto in-app gratuito), non alla prima apertura. Li gestisce Apple, pagamento e rimborsi compresi, come titolare autonomo del trattamento e secondo i suoi termini: vedi l’<a href="https://www.apple.com/it/legal/privacy/">informativa sulla privacy di Apple</a>. Polyfonia non ha accesso a internet: è macOS a parlare con l’App Store per suo conto.</p>
+  <p>Non vediamo mai il tuo nome, il tuo Account Apple, la tua email né i tuoi dati di pagamento. Di quello che l’App Store le comunica, Polyfonia usa solo quello che serve per mostrarti la prova e l’acquisto: il prezzo, se sono attivi, rimborsati o in attesa di approvazione, e quando è iniziata la prova.</p>
+  <p>Apple ci fornisce dati aggregati, per esempio il numero di download e di acquisti per paese, che non identificano nessuno. Se hai scelto di condividere i dati di analisi con chi sviluppa le app (Impostazioni di Sistema › Privacy e sicurezza › Analisi e miglioramenti), Apple può condividere con noi anche rapporti sugli arresti anomali e statistiche d’uso che non ti identificano. Li usiamo solo per correggere errori e migliorare Polyfonia.</p>
+  <p>Se scrivi una recensione di Polyfonia sull’App Store, possiamo leggere la recensione e il soprannome che hai scelto, come chiunque, e risponderti lì (nostro legittimo interesse a rispondere ai commenti, articolo&nbsp;6, paragrafo&nbsp;1, lettera&nbsp;f del GDPR).</p>
+</section>
+
+<section id="it-mai" aria-labelledby="it-mai-h">
+  <h2 id="it-mai-h">Cosa Polyfonia non fa mai</h2>
+  <ul>
+    <li>Collegarsi a internet. La sua sandbox non ha alcun permesso di rete, quindi non può collegarsi nemmeno per sbaglio.</li>
+    <li>Registrare, salvare, trascrivere o inviare l’audio.</li>
+    <li>Usare il microfono o la fotocamera, o registrare lo schermo.</li>
+    <li>Leggere quello che scrivi nelle altre app. Per la scorciatoia da tastiera, macOS dice a Polyfonia solo che è stata premuta.</li>
+    <li>Accedere ai tuoi file, ai contatti, alle foto o alla posizione.</li>
+    <li>Mostrare pubblicità, contenere strumenti di analisi o di segnalazione degli errori, o tracciarti tra app e siti web.</li>
+    <li>Contenere codice di altre aziende: è fatta solo con gli strumenti di Apple, senza SDK di terze parti.</li>
+    <li>Chiederti un account, il tuo nome o la tua email.</li>
+  </ul>
+  <p>E noi non vendiamo mai dati personali né li condividiamo per fare pubblicità.</p>
+</section>
+
+<section id="it-email" aria-labelledby="it-email-h">
+  <h2 id="it-email-h">Assistenza via email</h2>
+  <p>Scriverci è facoltativo. Se lo fai, riceviamo quello che ci mandi: il tuo indirizzo email, il tuo nome se il tuo programma di posta lo aggiunge, il messaggio e gli eventuali allegati.</p>
+  <p>Un allegato utile è il testo di diagnostica che Polyfonia copia negli Appunti con il pulsante della sezione Assistenza, nelle sue Impostazioni. Contiene le versioni di Polyfonia e di macOS; lo stato del permesso audio e della prova o dell’acquisto; la scorciatoia da tastiera e se “Apri al login” è attivo; il tipo di uscita audio (integrata, Bluetooth, USB…), senza il suo nome; i nomi e gli identificativi delle app che usano l’audio, con i loro volumi e alcuni dati tecnici sull’audio; i messaggi d’errore recenti. Non contiene audio, nomi di dispositivi, percorsi di file, titoli di finestre né dati dell’account. Arriva a noi solo se lo incolli in un messaggio: leggilo prima e togli le righe che preferisci non mandare.</p>
+  <dl class="terms">
+    <div><dt>Perché</dt><dd>Solo per risponderti e risolvere il problema. Non usiamo mai il tuo indirizzo per newsletter o pubblicità.</dd></div>
+    <div><dt>Base giuridica</dt><dd>La tua richiesta (articolo&nbsp;6, paragrafo&nbsp;1, lettera&nbsp;b del GDPR) e il nostro legittimo interesse a rispondere ai messaggi che riceviamo (articolo&nbsp;6, paragrafo&nbsp;1, lettera&nbsp;f del GDPR).</dd></div>
+    <div><dt>Per quanto tempo</dt><dd>Solo finché serve per risponderti e per gli eventuali seguiti della stessa richiesta. Poi cancelliamo le tue email, salvo che la legge ci obblighi a conservarle più a lungo.</dd></div>
+    <div><dt>Chi altro le vede</dt><dd>Nessuno, tranne l’azienda che fornisce la nostra casella di posta, che conserva e recapita le nostre email secondo i propri termini e la propria informativa sulla privacy. Se conserva i messaggi fuori dallo Spazio economico europeo, il trasferimento è coperto da una decisione di adeguatezza della Commissione europea o dalle clausole contrattuali standard della Commissione.</dd></div>
+  </dl>
+</section>
+
+<section id="it-sito" aria-labelledby="it-sito-h">
+  <h2 id="it-sito-h">Questo sito</h2>
+  <p>Queste pagine non usano cookie, statistiche di visita, pubblicità né moduli, e non caricano niente da altri siti: niente caratteri, script o tracker. Anche il film e le immagini fanno parte di queste pagine. Sono ospitate da GitHub (GitHub Pages): quando apri una pagina, GitHub riceve il tuo indirizzo IP, come ogni servizio che ospita siti, e lo conserva nei suoi registri per motivi di sicurezza; noi questi registri non li riceviamo. GitHub ha sede negli Stati Uniti e tratta questi dati secondo la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" hreflang="en">sua informativa sulla privacy</a> (in inglese). Per i dati che escono dall’Unione europea, GitHub è certificata secondo il Data Privacy Framework UE-USA, che la Commissione europea ha riconosciuto adeguato, e usa anche le clausole contrattuali standard della Commissione. Da parte nostra, la base giuridica è il legittimo interesse a offrire un sito che funzioni e sia sicuro (articolo&nbsp;6, paragrafo&nbsp;1, lettera&nbsp;f del GDPR).</p>
+  <p>I link a queste pagine dentro Polyfonia le aprono nel tuo browser: Polyfonia non le carica da sola. I link ad altri siti, come il Mac App Store, ti portano su quei siti, che hanno le loro informative sulla privacy.</p>
+</section>
+
+<section id="it-diritti" aria-labelledby="it-diritti-h">
+  <h2 id="it-diritti-h">I tuoi diritti</h2>
+  <p>Polyfonia non ci invia mai l’audio né le impostazioni, quindi non abbiamo niente che possiamo mostrarti, correggere o cancellare: sono solo sul tuo Mac, e decidi tu. Il testo di diagnostica che incolli in un’email fa parte di quell’email.</p>
+  <p>Per le email che ci mandi hai diritto di accedervi, di farle correggere o cancellare, di limitarne l’uso, di opporti al loro trattamento e di riceverle in un formato portabile. Scrivi a <a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a>: rispondiamo entro un mese, gratuitamente. Non prendiamo mai decisioni automatizzate su di te e non creiamo profili.</p>
+  <p>Per gli acquisti e il tuo Account Apple, rivolgiti ad Apple, che conserva quei dati.</p>
+  <p>Puoi anche presentare reclamo a un’autorità di controllo per la protezione dei dati, in particolare nel paese dell’Unione europea in cui vivi o lavori o in cui ritieni sia avvenuta la violazione. In Italia è il <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+</section>
+
+<section id="it-minori" aria-labelledby="it-minori-h">
+  <h2 id="it-minori-h">Minori</h2>
+  <p>Polyfonia non raccoglie dati da nessuno, minori compresi, e noi non raccogliamo consapevolmente dati personali di minori. Se un minore ci scrive, usiamo il messaggio solo per rispondere; un genitore o tutore può chiederci in qualsiasi momento di cancellarlo.</p>
+</section>
+
+<section id="it-modifiche" aria-labelledby="it-modifiche-h">
+  <h2 id="it-modifiche-h">Modifiche a questa informativa</h2>
+  <p>Se questa informativa cambia, la nuova versione sarà in questa pagina con una nuova data. Se una futura versione di Polyfonia dovesse trattare i dati in modo diverso, aggiorneremo questa informativa prima di pubblicare quella versione e lo scriveremo nelle sue note di aggiornamento.</p>
+</section>
+
+</div>
+</article>
+
+</main>
+
+<footer class="foot l-en">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="index.html">Polyfonia</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="press.html">Press</a></li>
+      <li><a href="#it" hreflang="it" lang="it">Italiano</a></li>
+    </ul>
+    <p>© 2026 Armando Maggiore · Polyfonia is not affiliated with Apple Inc.</p>
+    <p>Apple, Mac, macOS, Finder and Time Machine are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions.</p>
+  </div>
+</footer>
+
+<footer class="foot l-it" lang="it">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="index.html#it">Polyfonia</a></li>
+      <li><a href="support.html#it">Assistenza</a></li>
+      <li><a href="press.html#it">Stampa</a></li>
+      <li><a href="#en" hreflang="en" lang="en">English</a></li>
+    </ul>
+    <p>© 2026 Armando Maggiore · Polyfonia non è affiliata ad Apple Inc.</p>
+    <p>Apple, Mac, macOS, Finder e Time Machine sono marchi di Apple Inc., registrati negli Stati Uniti e in altri paesi e regioni. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri paesi e regioni.</p>
+  </div>
+</footer>
+
+<script>
+  /* The language switch is pure CSS, so the tab title and the page language follow the half on screen from here.
+     Without this script the English title stays. */
+  (function () {
+    var title = document.querySelector('title'), en = document.getElementById('en'), it = document.getElementById('it');
+    var titleIt = title && title.getAttribute('data-title-it'), titleEn = title && title.textContent;
+    if (!titleIt || !en || !it || !window.getComputedStyle) return;
+    function sync() {
+      var italian = getComputedStyle(it).display !== 'none' && getComputedStyle(en).display === 'none';
+      document.documentElement.lang = italian ? 'it' : 'en';
+      document.title = italian ? titleIt : titleEn;
+    }
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-it="Polyfonia – Cartella stampa">Polyfonia – Press kit</title>
+<meta name="description" content="Press kit for Polyfonia, a mixer for the Mac menu bar: description, fact sheet, pictures, film, app icon and press contact. In English and Italian.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Polyfonia">
+<meta property="og:title" content="Polyfonia – Press kit">
+<meta property="og:description" content="A mixer for the Mac menu bar: a fader for every app that plays sound. Description, fact sheet, pictures, film and app icon.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<!-- og:url and og:image need the site's full address: add them once the site is online. -->
+<style>
+  /* The palette of the store pictures ("pro-nero") and of the home page: pure black, off-white type, grey for what
+     comes second. The page has no colour of its own: colour comes only from the app (its pictures, its icon,
+     the three colours of the "(s)"). Light mode is the same page on warm white. */
+  :root {
+    color-scheme: dark light;
+    --bg: #000;
+    --head: #f2f1ee; --text: #d6d4cf; --muted: #9c9b97;
+    --rule: rgba(255,255,255,0.14); --frame: rgba(255,255,255,0.12); --underline: rgba(255,255,255,0.36);
+    --card: rgba(255,255,255,0.05); --card-hover: rgba(255,255,255,0.09); --chip: rgba(255,255,255,0.13);
+    --nav-bg: rgba(0,0,0,0.72);
+    --focus: #4d8dff;
+    --shadow: none;
+    --glow: 1;
+    --s1: #ff5954; --s2: #00cb79; --s3: #1c96fd;
+    --gutter: 20px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f4f1;
+      --head: #1d1d1f; --text: #3a3936; --muted: #5f5e5a;
+      --rule: rgba(0,0,0,0.12); --frame: rgba(0,0,0,0.10); --underline: rgba(0,0,0,0.32);
+      --card: rgba(255,255,255,0.72); --card-hover: #fff; --chip: rgba(0,0,0,0.07);
+      --nav-bg: rgba(245,244,241,0.82);
+      --focus: #2f6cdb;
+      --shadow: 0 18px 50px rgba(40,30,20,0.16), 0 2px 8px rgba(40,30,20,0.08);
+      --glow: 0;
+      --s1: #c8302b; --s2: #007a47; --s3: #1267c8;
+    }
+  }
+  @media (max-width: 480px) { :root { --gutter: 16px; } }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 400 1.0625rem/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3, .motto {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, "Segoe UI", Roboto, sans-serif;
+    color: var(--head); font-weight: 600; text-wrap: balance;
+  }
+  p, li, dd { text-wrap: pretty; }
+  img, video { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+  [id] { scroll-margin-top: 72px; }
+  a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--underline); }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(100% - 2 * var(--gutter), 1080px); margin-inline: auto; }
+  .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+        clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 12px; top: -200px; z-index: 50; padding: 8px 14px; border-radius: 10px;
+          background: var(--head); color: var(--bg); font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Language switch without JavaScript, as on the other pages: English by default, Italian when the address ends
+     in #it (or in any anchor of the Italian half). Without :has() both halves simply stack, English first. */
+  @supports selector(:has(a)) {
+    .l-it { display: none; }
+    body:has(.l-it:target, .l-it :target) .l-en { display: none; }
+    body:has(.l-it:target, .l-it :target) .l-it { display: block; }
+  }
+
+  /* navigation: sticky only where the language switch works (otherwise two bars would stack at the top) */
+  .nav { position: relative; z-index: 10; background: var(--nav-bg); border-bottom: 1px solid var(--rule);
+         -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+  @supports selector(:has(a)) { .nav { position: sticky; top: 0; } }
+  .nav .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 56px; padding-block: 8px; }
+  .nav a { text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--head); font-weight: 600; letter-spacing: -0.01em; }
+  .brand img { width: 28px; height: 28px; }
+  .nav ul { display: flex; align-items: center; gap: 22px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+  .nav ul a { color: var(--text); }
+  .nav ul a:hover, .nav ul a[aria-current="page"] { color: var(--head); }
+  .langsw { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--rule); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; }
+  .langsw a, .langsw span { display: block; padding: 3px 10px; border-radius: 999px; }
+  .langsw .on { background: var(--chip); color: var(--head); }
+  .nav .langsw a { color: var(--muted); }
+  .nav .langsw a:hover { color: var(--head); }
+  @media (max-width: 640px) { .nav .hide-s { display: none; } .nav ul { gap: 16px; } }
+  /* the narrowest phones (320 points): the icon alone, the name kept for screen readers */
+  @media (max-width: 340px) {
+    .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .nav ul { gap: 12px; }
+  }
+
+  /* the opening: the icon in a faint light of its own three colours, the name, the motto, what it is */
+  .hero { padding: clamp(48px, 9vw, 112px) 0 clamp(44px, 7vw, 88px); }
+  .mark { position: relative; display: inline-block; isolation: isolate; }
+  .mark::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -34px -46px -44px;
+                  opacity: var(--glow); filter: blur(16px);
+                  background: radial-gradient(closest-side at 30% 60%, rgba(255,89,84,0.30), transparent),
+                              radial-gradient(closest-side at 50% 70%, rgba(0,203,121,0.22), transparent),
+                              radial-gradient(closest-side at 70% 60%, rgba(28,150,253,0.30), transparent); }
+  @media (forced-colors: active) { .mark::before { display: none; } }
+  .appicon { width: clamp(64px, 9vw, 88px); height: auto; }
+  .eyebrow { margin: clamp(22px, 3vw, 30px) 0 0; color: var(--muted); font-size: 0.8125rem; font-weight: 600;
+             letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero h1 { margin: 8px 0 0; font-size: clamp(3rem, 12vw, 6rem); line-height: 1; letter-spacing: -0.04em; }
+  .motto { margin: clamp(10px, 1.6vw, 16px) 0 0; font-size: clamp(1.375rem, 4.2vw, 2.25rem); font-weight: 500;
+           line-height: 1.2; letter-spacing: -0.025em; color: var(--muted); }
+  .s > :nth-child(1) { color: var(--s1); }
+  .s > :nth-child(2) { color: var(--s2); }
+  .s > :nth-child(3) { color: var(--s3); }
+  .lede { margin: clamp(18px, 2.4vw, 26px) 0 0; max-width: 30em; color: var(--text);
+          font-size: clamp(1.125rem, 2.2vw, 1.375rem); line-height: 1.42; letter-spacing: -0.01em; }
+  .status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: clamp(22px, 3vw, 32px) 0 0; padding: 0; list-style: none; }
+  .soon { padding: 6px 15px; border: 1px solid var(--rule); border-radius: 999px; color: var(--head); font-size: 0.9375rem; font-weight: 500; }
+  .trial { color: var(--text); font-size: 0.9375rem; }
+  .jump ul { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(30px, 4.4vw, 44px) 0 0; padding: 0; list-style: none; }
+  .jump a { display: inline-block; padding: 7px 15px; border: 1px solid var(--rule); border-radius: 999px;
+            color: var(--text); font-size: 0.9375rem; line-height: 1.3; text-decoration: none; }
+  .jump a:hover { background: var(--card-hover); border-color: var(--underline); color: var(--head); }
+
+  /* sections: the title on the left, the content on the right; stacked on a phone */
+  .row-in { display: grid; gap: 18px; padding: clamp(40px, 6vw, 64px) 0 clamp(44px, 6.6vw, 72px); border-top: 1px solid var(--rule); }
+  .row h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 1.75rem); line-height: 1.15; letter-spacing: -0.022em; }
+  .row h3 { margin: clamp(30px, 4vw, 40px) 0 0; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.012em; }
+  .full { grid-column: 1 / -1; }
+  @media (min-width: 900px) {
+    .row-in { grid-template-columns: 220px minmax(0, 1fr); column-gap: 56px; row-gap: 28px; }
+  }
+  .body > :first-child { margin-top: 0; }
+  .desc { margin: 0; max-width: 34em; color: var(--head); font-size: clamp(1.125rem, 2vw, 1.3125rem); line-height: 1.55; letter-spacing: -0.008em; }
+  .intro { margin: 0; max-width: 40em; color: var(--text); }
+  .intro + .intro { margin-top: 0.7em; }
+  .note { margin: 22px 0 0; max-width: 40em; color: var(--muted); font-size: 0.9375rem; }
+
+  /* key features: one per row, thin rules between them, like the list in the fifth picture */
+  .feats { display: grid; column-gap: 40px; margin: 12px 0 0; padding: 0; list-style: none; max-width: 56em; }
+  @media (min-width: 760px) { .feats { grid-template-columns: 1fr 1fr; } }
+  .feats li { padding: 13px 0 14px; border-top: 1px solid var(--rule); color: var(--text); line-height: 1.45; }
+
+  /* fact sheet */
+  .facts { margin: 0; max-width: 46em; }
+  .facts > div { display: grid; gap: 2px 24px; padding: 14px 0 15px; border-top: 1px solid var(--rule); }
+  .facts > div:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 520px) { .facts > div { grid-template-columns: minmax(7.5rem, 30%) minmax(0, 1fr); } }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; color: var(--head); overflow-wrap: anywhere; }   /* a long email address must not widen the page on a phone */
+  .facts dd small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+
+  /* pictures: the first one large, the other four in pairs */
+  .shots { display: grid; gap: clamp(36px, 5vw, 52px) clamp(20px, 3vw, 28px); margin-top: clamp(6px, 1.4vw, 14px); }
+  @media (min-width: 760px) { .shots { grid-template-columns: 1fr 1fr; } .shots .wide { grid-column: 1 / -1; } }
+  .shot { margin: 0; }
+  .shot img { width: 100%; height: auto; background: #000; border: 1px solid var(--frame);
+              border-radius: clamp(10px, 1.6vw, 18px); box-shadow: var(--shadow); }
+  .cap { display: flex; gap: 12px; margin: 16px 0 0; color: var(--head); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+  .cap .n { flex: none; min-width: 1.1em; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .meta { margin: 6px 0 0; color: var(--muted); font-size: 0.9375rem; }
+  .dls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  .dl { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 14px 5px 11px;
+        border: 1px solid var(--underline); border-radius: 999px; color: var(--head); font-size: 0.875rem; font-weight: 500;
+        line-height: 1.3; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dl:hover { background: var(--card-hover); border-color: var(--head); }
+  .dl svg { width: 13px; height: 13px; flex: none; }
+
+  /* film */
+  .film { margin: 0; }
+  .film-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000;
+                border: 1px solid var(--frame); border-radius: clamp(10px, 1.6vw, 18px); box-shadow: var(--shadow); }
+  .film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+  .film-frame video:focus-visible { outline-offset: -4px; }   /* inside the frame, which clips anything outside it */
+
+  /* app icon */
+  .icon-fig { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; margin: 0; }
+  .icon-tile { display: grid; place-items: center; width: 176px; height: 176px; border-radius: 34px;
+               background: var(--card); border: 1px solid var(--rule); }
+  .icon-tile img { width: 128px; height: 128px; filter: drop-shadow(0 10px 22px rgba(0,0,0,0.35)); }
+  .icon-fig figcaption { flex: 1 1 15em; }
+  .icon-fig .cap { margin: 0; }
+
+  /* contact */
+  .mail { margin: 0; font-size: clamp(1.375rem, 3.6vw, 2rem); font-weight: 600; letter-spacing: -0.022em; line-height: 1.2; overflow-wrap: anywhere; }
+  .mail a { color: var(--head); }
+  .mail + .intro { margin-top: 12px; }
+
+  /* footer */
+  .foot { margin-top: clamp(24px, 4vw, 40px); padding: 28px 0 48px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+  .foot ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .foot ul a { display: inline-block; padding: 2px 0; color: var(--text); text-decoration: none; }
+  .foot ul a:hover { text-decoration: underline; }
+  .foot p { margin: 0 0 6px; max-width: 62em; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dl, .jump a, .nav ul a, .foot ul a { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+  }
+  @media print {
+    .nav, .skip, .jump, .dls, .film-row { display: none !important; }
+    body { background: #fff; color: #000; }
+    .mark::before { display: none; }
+    .shot img { box-shadow: none; }
+    .row-in { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip l-en" href="#en">Skip to content</a>
+<a class="skip l-it" lang="it" href="#it">Vai al contenuto</a>
+
+<!-- ===================== ENGLISH ===================== -->
+<nav class="nav l-en" aria-label="Main">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28"><span>Polyfonia</span></a>
+    <ul role="list">
+      <li><a href="support.html">Support</a></li>
+      <li class="hide-s"><a href="privacy.html">Privacy</a></li>
+      <li class="hide-s"><a href="#en" aria-current="page">Press</a></li>
+      <li><span class="langsw"><span class="on" aria-hidden="true">EN</span><a href="#it" hreflang="it" lang="it"><span aria-hidden="true">IT</span><span class="vh">Italiano</span></a></span></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== ITALIANO ===================== -->
+<nav class="nav l-it" lang="it" aria-label="Principale">
+  <div class="wrap bar">
+    <a class="brand" href="index.html#it"><img src="icon.png" alt="" width="28" height="28"><span>Polyfonia</span></a>
+    <ul role="list">
+      <li><a href="support.html#it">Assistenza</a></li>
+      <li class="hide-s"><a href="privacy.html#it">Privacy</a></li>
+      <li class="hide-s"><a href="#it" aria-current="page">Stampa</a></li>
+      <li><span class="langsw"><a href="#en" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="vh">English</span></a><span class="on" aria-hidden="true">IT</span></span></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== ENGLISH ===================== -->
+<div class="l-en" id="en">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="mark"><img class="appicon" src="media/icon-256.png" alt="" width="88" height="88"></span>
+    <p class="eyebrow">Press kit</p>
+    <h1>Polyfonia</h1>
+    <p class="motto">Your Mac. Your volume<span class="s"><span>(</span><span>s</span><span>)</span></span>.</p>
+    <p class="lede">A mixer for the Mac menu bar: a fader for every app that plays sound.</p>
+    <ul class="status" role="list">
+      <!-- launch day: the release date, with Apple's official "Download on the Mac App Store" badge linking to Polyfonia's page -->
+      <li class="soon">Coming soon to the Mac App Store</li>
+      <li class="trial">Free to try for 7&nbsp;days, then a one-time purchase.</li>
+    </ul>
+    <nav class="jump" aria-label="On this page">
+      <ul role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#facts">Fact sheet</a></li>
+        <li><a href="#pictures">Pictures</a></li>
+        <li data-film-link="film" hidden><a href="#film">Film</a></li>
+        <li><a href="#icon">App icon</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="row" id="about" aria-labelledby="about-h">
+  <div class="wrap row-in">
+    <h2 id="about-h">About Polyfonia</h2>
+    <div class="body">
+      <!-- under 500 characters (487), so it also fits Product Hunt's description -->
+      <p class="desc">Polyfonia is a mixer for the Mac menu bar. Every app that plays sound gets its own vertical fader, from silence up to 150%, with a mute button and a Solo button to hear just that app. The Mac’s own volume is the master channel, and each app’s volume is remembered separately for each output. There is no driver to install, and Polyfonia has no internet access: audio is processed in memory, only to change its volume, and never recorded. Free to try for 7 days, then a one-time purchase.</p>
+      <h3>Key features</h3>
+      <ul class="feats" role="list">
+        <li>A vertical fader for every app that plays sound, with its real icon and name, from silence up to 150%.</li>
+        <li>Mute and Solo for every app. Press Solo again and the apps it silenced play again; the ones you muted yourself stay muted.</li>
+        <li>The Mac’s own volume as the master channel, with the output in use.</li>
+        <li>Each app’s volume remembered, even after a restart, and separately for each output: music at 30% on the speakers and 60% on AirPods.</li>
+        <li>Above 100%, a soft limiter keeps loud peaks in check. The boost can be switched off.</li>
+        <li>Drag or scroll a fader, double-click it to go back to 100%, and feel a light click on the trackpad at 100%.</li>
+        <li>No audio driver and no system extension: it uses Apple’s Core Audio process taps.</li>
+        <li>When Polyfonia quits, every app fades back to its normal volume. In our tests, volumes also came back after a crash.</li>
+        <li>Light or dark, three sizes, the fader color you like, and you choose which apps appear. A keyboard shortcut can open the panel.</li>
+        <li>In English and Italian.</li>
+      </ul>
+      <p class="note">Polyfonia is not an equalizer and does not send apps to different outputs. It does one thing: the volume of every app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="facts" aria-labelledby="facts-h">
+  <div class="wrap row-in">
+    <h2 id="facts-h">Fact sheet</h2>
+    <div class="body">
+      <dl class="facts">
+        <div><dt>Name</dt><dd>Polyfonia</dd></div>
+        <!-- Armando Maggiore: the name shown as Seller on the Mac App Store -->
+        <div><dt>Seller</dt><dd>Armando Maggiore</dd></div>
+        <div><dt>Version</dt><dd>1.0</dd></div>
+        <div><dt>Release date</dt><dd>To be announced</dd></div>
+        <div><dt>Price</dt><dd>Free to try for 7&nbsp;days, then a one-time purchase. No subscription.<small>The trial starts when you press “Start free trial” in the app (a free in-app purchase), not at first launch.</small></dd></div>
+        <div><dt>Platform</dt><dd>Mac, in the menu bar</dd></div>
+        <!-- if the minimum moves from macOS 14.2, change it here and in the Italian half -->
+        <div><dt>Requirements</dt><dd>macOS 14.2 or later<small>Apple silicon or Intel</small></dd></div>
+        <div><dt>Languages</dt><dd>English, Italian</dd></div>
+        <div><dt>Privacy</dt><dd>No data collected. Audio is processed in memory, only to change its volume, and never recorded; settings, volumes and the trial state stay on the Mac.<small>Polyfonia itself has no internet access: purchases go through the App Store. <a href="privacy.html">Privacy policy</a></small></dd></div>
+        <div><dt>Permission</dt><dd>System Audio Recording, required to adjust app audio</dd></div>
+        <div><dt>Technology</dt><dd>Apple’s Core Audio process taps: no audio driver, no system extension</dd></div>
+        <div><dt>Motto</dt><dd>Your Mac. Your volume(s).</dd></div>
+        <div><dt>Press contact</dt><dd><a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="pictures" aria-labelledby="pictures-h">
+  <div class="wrap row-in">
+    <h2 id="pictures-h">Pictures</h2>
+    <div class="body">
+      <p class="intro">The five pictures made for Polyfonia’s Mac App Store page, in English (<a href="#immagini" hreflang="it" lang="it">in italiano</a>), each at 1440&nbsp;×&nbsp;900 and 2880&nbsp;×&nbsp;1800 pixels. In every picture the panel is the real app; the black background, the light and the words were added.</p>
+      <p class="intro">You’re welcome to use the pictures, the film and the app icon in articles, reviews and videos about Polyfonia.</p>
+    </div>
+    <div class="shots full">
+      <figure class="shot wide">
+        <img src="media/nero-en-1.jpg" srcset="media/nero-en-1.jpg 1440w, media/nero-en-1-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 1080px, calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="The Polyfonia icon and name above the title “Every app, its own volume.” and the line “A mixer in your menu bar: a fader for every app that plays.” Beside it, the Polyfonia panel: vertical faders for Music at 80%, Safari at 100%, FaceTime at 100% and Podcasts at 55%, each with a speaker button and a Solo button, and on the right, after a thin line, the Mac’s own volume, MacBook Air, at 50%.">
+        <figcaption>
+          <p class="cap"><span class="n">1</span><span>Every app, its own volume.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-en-1-2880.jpg" download="polyfonia-en-1-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 1, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-en-1.jpg" download="polyfonia-en-1-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 1, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/nero-en-2.jpg" srcset="media/nero-en-2.jpg 1440w, media/nero-en-2-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="The title “Lower the music, not the call.” and the line “Every app has its own fader: move only the one you need.” Beside it, a close-up of three faders: Music at 30%, Safari and FaceTime at 100%.">
+        <figcaption>
+          <p class="cap"><span class="n">2</span><span>Lower the music, not the call.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-en-2-2880.jpg" download="polyfonia-en-2-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 2, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-en-2.jpg" download="polyfonia-en-2-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 2, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/nero-en-3.jpg" srcset="media/nero-en-3.jpg 1440w, media/nero-en-3-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="The title “Solo: hear just one app.” and the line “One click and the others go quiet. Click again and they come back.” Beside it, the panel with Solo lit in yellow on Music, at 140%: Safari, FaceTime and Podcasts are muted, each with a coral speaker button, and the Mac’s own volume stays at 50%.">
+        <figcaption>
+          <p class="cap"><span class="n">3</span><span>Solo: hear just one app.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-en-3-2880.jpg" download="polyfonia-en-3-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 3, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-en-3.jpg" download="polyfonia-en-3-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 3, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/nero-en-4.jpg" srcset="media/nero-en-4.jpg 1440w, media/nero-en-4-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="The title “Up to 150% for apps that are too quiet.” and the line “Above 100%, a soft limiter keeps loud peaks in check.” Beside it, a close-up of the panel’s corner: Music at 140%, the part of its fader above 100% in amber, next to Safari and FaceTime at 100%.">
+        <figcaption>
+          <p class="cap"><span class="n">4</span><span>Up to 150% for apps that are too quiet.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-en-4-2880.jpg" download="polyfonia-en-4-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 4, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-en-4.jpg" download="polyfonia-en-4-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 4, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <!-- if this picture is redrawn, rewrite its caption and alt text, here and in Italian -->
+      <figure class="shot">
+        <img src="media/nero-en-5.jpg" srcset="media/nero-en-5.jpg 1440w, media/nero-en-5-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="The title “Try it for 7 days. Then it’s yours.” and the line “Every feature, free. Then you pay once.” Under it, a small Polyfonia panel. On the right, six facts: No subscription: one payment, updates to version 1 included. No data collected: audio is never recorded or sent. No internet access: no permission to use the network. No driver to install: it uses the Mac’s official audio features. Light: very little CPU, even with the panel open. Everything as it was: quit Polyfonia and every app goes back to its volume.">
+        <figcaption>
+          <p class="cap"><span class="n">5</span><span>Try it for 7&nbsp;days. Then it’s yours.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-en-5-2880.jpg" download="polyfonia-en-5-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 5, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-en-5.jpg" download="polyfonia-en-5-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Download picture 5, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- shown only when media/film-en.mp4 is on the server (the script at the end checks); no autoplay -->
+<section class="row film-row" id="film" aria-labelledby="film-h" data-film="media/film-en.mp4" hidden>
+  <div class="wrap row-in">
+    <h2 id="film-h">Film</h2>
+    <figure class="body film">
+      <div class="film-frame">
+        <video controls preload="none" playsinline poster="media/film-poster.png" width="1920" height="1080"
+               aria-label="Polyfonia, the film: 34 seconds, with music. The Mac has one volume; then every app gets its own fader: Podcasts is turned down, Music goes up to 140%, and Solo leaves Music playing alone. It ends on the icon and the motto.">
+          <source src="media/film-en.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>
+        <p class="cap"><span>Polyfonia, the film: 34 seconds, with music.</span></p>
+        <p class="meta">MP4, 1920&nbsp;×&nbsp;1080<span data-size></span>. The Italian version is on the <a href="#it" hreflang="it">Italian page</a>.</p>
+        <p class="dls"><a class="dl" href="media/film-en.mp4" download="polyfonia-film-en.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="vh"> the film</span></a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="row" id="icon" aria-labelledby="icon-h">
+  <div class="wrap row-in">
+    <h2 id="icon-h">App icon</h2>
+    <figure class="body icon-fig">
+      <div class="icon-tile"><img src="media/icon-256.png" width="128" height="128" loading="lazy" decoding="async"
+           alt="The Polyfonia app icon: three glass faders, red, green and blue, with white knobs, on a dark rounded square."></div>
+      <figcaption>
+        <p class="cap"><span>The Polyfonia app icon</span></p>
+        <p class="meta">PNG, 1024&nbsp;×&nbsp;1024, with transparent corners.</p>
+        <p class="dls"><a class="dl" href="media/icon-1024.png" download="polyfonia-icon-1024.png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download<span class="vh"> the app icon</span></a></p>
+        <p class="note">Please use it as it is, without changes.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="row" id="contact" aria-labelledby="contact-h">
+  <div class="wrap row-in">
+    <h2 id="contact-h">Press contact</h2>
+    <div class="body">
+      <p class="mail"><a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a></p>
+      <p class="intro">For questions about Polyfonia, the pictures or the film.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ===================== ITALIANO ===================== -->
+<div class="l-it" id="it" lang="it">
+
+<header class="hero">
+  <div class="wrap">
+    <span class="mark"><img class="appicon" src="media/icon-256.png" alt="" width="88" height="88"></span>
+    <p class="eyebrow">Cartella stampa</p>
+    <h1>Polyfonia</h1>
+    <p class="motto" lang="en">Your Mac. Your volume<span class="s"><span>(</span><span>s</span><span>)</span></span>.</p>
+    <p class="lede">Un mixer per la barra dei menu del Mac: un fader per ogni app che suona.</p>
+    <ul class="status" role="list">
+      <!-- il giorno del lancio: la data di uscita, con il badge ufficiale italiano di Apple ("Scarica su Mac App Store") e il link alla pagina di Polyfonia -->
+      <li class="soon">Presto sul Mac App Store</li>
+      <li class="trial">Prova gratis per 7&nbsp;giorni, poi un solo acquisto.</li>
+    </ul>
+    <nav class="jump" aria-label="In questa pagina">
+      <ul role="list">
+        <li><a href="#descrizione">Descrizione</a></li>
+        <li><a href="#scheda">Scheda</a></li>
+        <li><a href="#immagini">Immagini</a></li>
+        <li data-film-link="film-it" hidden><a href="#film-it">Film</a></li>
+        <li><a href="#icona">Icona</a></li>
+        <li><a href="#contatto">Contatto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="row" id="descrizione" aria-labelledby="descrizione-h">
+  <div class="wrap row-in">
+    <h2 id="descrizione-h">Che cos’è Polyfonia</h2>
+    <div class="body">
+      <!-- sotto i 500 caratteri (491): va bene anche come descrizione su Product Hunt -->
+      <p class="desc">Polyfonia è un mixer per la barra dei menu del Mac. Ogni app che suona ha il suo fader verticale, dal silenzio fino al 150&#8239;%, con un tasto muto e un tasto Solo per sentire soltanto quella. Il volume del Mac è il canale master, e il volume di ogni app è ricordato a parte per ogni uscita. Non c’è nessun driver da installare e Polyfonia non ha accesso a internet: l’audio è elaborato in memoria, solo per cambiarne il volume, e mai registrato. Prova gratis per 7 giorni, poi un solo acquisto.</p>
+      <h3>Funzioni principali</h3>
+      <ul class="feats" role="list">
+        <li>Un fader verticale per ogni app che suona, con la sua icona vera e il suo nome, dal silenzio fino al 150&#8239;%.</li>
+        <li>Muto e Solo per ogni app. Ripremendo Solo tornano a suonare le app che aveva zittito; quelle che hai zittito tu restano mute.</li>
+        <li>Il volume del Mac come canale master, con l’uscita in uso.</li>
+        <li>Il volume di ogni app ricordato, anche dopo un riavvio, e separatamente per ogni uscita: la musica al 30&#8239;% sugli altoparlanti e al 60&#8239;% sugli AirPods.</li>
+        <li>Sopra il 100&#8239;% un limitatore morbido tiene a bada i picchi. L’amplificazione si può disattivare.</li>
+        <li>Trascina un fader o usa la rotellina, fai doppio clic per tornare al 100&#8239;%, e senti un leggero clic sul trackpad al 100&#8239;%.</li>
+        <li>Nessun driver audio e nessuna estensione di sistema: usa i <i lang="en">process tap</i> di Core Audio di Apple.</li>
+        <li>Quando Polyfonia si chiude, ogni app torna al suo volume normale con una dissolvenza. Nei nostri test i volumi sono tornati anche dopo un crash.</li>
+        <li>Chiaro o scuro, tre dimensioni, il colore dei fader che preferisci, e scegli tu quali app compaiono. Una scorciatoia da tastiera può aprire il pannello.</li>
+        <li>In italiano e in inglese.</li>
+      </ul>
+      <p class="note">Polyfonia non è un equalizzatore e non manda le app su uscite diverse. Fa una cosa sola: il volume di ogni app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="scheda" aria-labelledby="scheda-h">
+  <div class="wrap row-in">
+    <h2 id="scheda-h">Scheda informativa</h2>
+    <div class="body">
+      <dl class="facts">
+        <div><dt>Nome</dt><dd>Polyfonia</dd></div>
+        <!-- Armando Maggiore: il nome che il Mac App Store mostra come venditore -->
+        <div><dt>Venditore</dt><dd>Armando Maggiore</dd></div>
+        <div><dt>Versione</dt><dd>1.0</dd></div>
+        <div><dt>Data di uscita</dt><dd>Da annunciare</dd></div>
+        <div><dt>Prezzo</dt><dd>Prova gratis per 7&nbsp;giorni, poi un solo acquisto. Nessun abbonamento.<small>La prova parte quando premi “Inizia la prova gratuita” nell’app (un acquisto in-app gratuito), non alla prima apertura.</small></dd></div>
+        <div><dt>Piattaforma</dt><dd>Mac, nella barra dei menu</dd></div>
+        <!-- se il minimo cambia da macOS 14.2, va cambiato qui e nella parte inglese -->
+        <div><dt>Requisiti</dt><dd>macOS 14.2 o successivo<small>Apple silicon o Intel</small></dd></div>
+        <div><dt>Lingue</dt><dd>Italiano, inglese</dd></div>
+        <div><dt>Privacy</dt><dd>Nessun dato raccolto. L’audio è elaborato in memoria, solo per cambiarne il volume, e mai registrato; impostazioni, volumi e stato della prova restano sul Mac.<small>Polyfonia non ha accesso a internet: gli acquisti passano dall’App Store. <a href="privacy.html#it">Informativa sulla privacy</a></small></dd></div>
+        <div><dt>Permesso</dt><dd>Registrazione audio di sistema, necessaria per regolare l’audio delle app</dd></div>
+        <div><dt>Tecnologia</dt><dd>I <i lang="en">process tap</i> di Core Audio di Apple: nessun driver audio, nessuna estensione di sistema</dd></div>
+        <div><dt>Motto</dt><dd lang="en">Your Mac. Your volume(s).</dd></div>
+        <div><dt>Contatto stampa</dt><dd><a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="immagini" aria-labelledby="immagini-h">
+  <div class="wrap row-in">
+    <h2 id="immagini-h">Immagini</h2>
+    <div class="body">
+      <p class="intro">Le cinque immagini preparate per la pagina di Polyfonia sul Mac App Store, in italiano (<a href="#pictures" hreflang="en" lang="en">in English</a>), ognuna a 1440&nbsp;×&nbsp;900 e a 2880&nbsp;×&nbsp;1800 pixel. In ogni immagine il pannello è l’app vera; il fondo nero, la luce e le scritte sono stati aggiunti.</p>
+      <p class="intro">Immagini, film e icona si possono usare liberamente in articoli, recensioni e video su Polyfonia.</p>
+    </div>
+    <div class="shots full">
+      <figure class="shot wide">
+        <img src="media/nero-it-1.jpg" srcset="media/nero-it-1.jpg 1440w, media/nero-it-1-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 1080px, calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="L’icona e il nome di Polyfonia sopra il titolo “Ogni app, il suo volume.” e la frase “Un mixer nella barra dei menu: un fader per ogni app che suona.” Accanto, il pannello di Polyfonia: fader verticali per Musica all’80&#8239;%, Safari al 100&#8239;%, FaceTime al 100&#8239;% e Podcast al 55&#8239;%, ognuno con un tasto altoparlante e un tasto Solo, e a destra, dopo una linea sottile, il volume del Mac, MacBook Air, al 50&#8239;%.">
+        <figcaption>
+          <p class="cap"><span class="n">1</span><span>Ogni app, il suo volume.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-it-1-2880.jpg" download="polyfonia-it-1-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 1, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-it-1.jpg" download="polyfonia-it-1-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 1, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/nero-it-2.jpg" srcset="media/nero-it-2.jpg 1440w, media/nero-it-2-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="Il titolo “Abbassa la musica, non la chiamata.” e la frase “Ogni app ha il suo fader: muovi solo quello che ti serve.” Accanto, il primo piano di tre fader: Musica al 30&#8239;%, Safari e FaceTime al 100&#8239;%.">
+        <figcaption>
+          <p class="cap"><span class="n">2</span><span>Abbassa la musica, non la chiamata.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-it-2-2880.jpg" download="polyfonia-it-2-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 2, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-it-2.jpg" download="polyfonia-it-2-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 2, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/nero-it-3.jpg" srcset="media/nero-it-3.jpg 1440w, media/nero-it-3-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="Il titolo “Solo: senti una sola app.” e la frase “Un clic e le altre tacciono. Ripremi e tornano come prima.” Accanto, il pannello con Solo acceso in giallo su Musica, al 140&#8239;%: Safari, FaceTime e Podcast sono silenziati, ognuno con il tasto altoparlante color corallo, e il volume del Mac resta al 50&#8239;%.">
+        <figcaption>
+          <p class="cap"><span class="n">3</span><span>Solo: senti una sola app.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-it-3-2880.jpg" download="polyfonia-it-3-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 3, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-it-3.jpg" download="polyfonia-it-3-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 3, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="media/nero-it-4.jpg" srcset="media/nero-it-4.jpg 1440w, media/nero-it-4-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="Il titolo “Fino al 150&#8239;% per le app troppo basse.” e la frase “Oltre il 100&#8239;% un limitatore morbido tiene a bada i picchi.” Accanto, il primo piano dell’angolo del pannello: Musica al 140&#8239;%, con la parte del fader sopra il 100&#8239;% in arancione, vicino a Safari e FaceTime al 100&#8239;%.">
+        <figcaption>
+          <p class="cap"><span class="n">4</span><span>Fino al 150&#8239;% per le app troppo basse.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-it-4-2880.jpg" download="polyfonia-it-4-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 4, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-it-4.jpg" download="polyfonia-it-4-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 4, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+      <!-- se questa immagine viene rifatta, riscrivere didascalia e testo alternativo, qui e in inglese -->
+      <figure class="shot">
+        <img src="media/nero-it-5.jpg" srcset="media/nero-it-5.jpg 1440w, media/nero-it-5-2880.jpg 2880w"
+             sizes="(min-width: 1120px) 530px, (min-width: 760px) calc(50vw - 34px), calc(100vw - 32px)" width="1440" height="900" loading="lazy" decoding="async"
+             alt="Il titolo “Provalo 7 giorni. Poi è tuo.” e la frase “Tutte le funzioni, gratis. Poi paghi una volta sola.” Sotto, un piccolo pannello di Polyfonia. A destra, sei fatti: Nessun abbonamento: un solo pagamento, aggiornamenti versione 1 inclusi. Nessun dato raccolto: l’audio non viene mai registrato né inviato. Nessun accesso a internet: non ha il permesso di usare la rete. Nessun driver da installare: usa le funzioni audio ufficiali del Mac. Leggero: pochissima CPU, anche a pannello aperto. Tutto torna com’era: chiudi Polyfonia, ogni app torna al suo volume.">
+        <figcaption>
+          <p class="cap"><span class="n">5</span><span>Provalo 7&nbsp;giorni. Poi è tuo.</span></p>
+          <p class="dls">
+            <a class="dl" href="media/nero-it-5-2880.jpg" download="polyfonia-it-5-2880x1800.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 5, </span>2880&nbsp;×&nbsp;1800</a>
+            <a class="dl" href="media/nero-it-5.jpg" download="polyfonia-it-5-1440x900.jpg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vh">Scarica l’immagine 5, </span>1440&nbsp;×&nbsp;900</a>
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- compare solo se media/film-it.mp4 è sul server (lo controlla lo script in fondo); non parte da solo -->
+<section class="row film-row" id="film-it" aria-labelledby="film-it-h" data-film="media/film-it.mp4" hidden>
+  <div class="wrap row-in">
+    <h2 id="film-it-h">Film</h2>
+    <figure class="body film">
+      <div class="film-frame">
+        <video controls preload="none" playsinline poster="media/film-poster.png" width="1920" height="1080"
+               aria-label="Polyfonia, il film: 34 secondi, con musica. Il Mac ha un solo volume; poi ogni app ha il suo fader: Podcast si abbassa, Musica sale al 140&#8239;%, e Solo lascia suonare soltanto Musica. Alla fine, l’icona e il motto.">
+          <source src="media/film-it.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>
+        <p class="cap"><span>Polyfonia, il film: 34 secondi, con musica.</span></p>
+        <p class="meta">MP4, 1920&nbsp;×&nbsp;1080<span data-size></span>. La versione inglese è nella <a href="#en" hreflang="en">pagina in inglese</a>.</p>
+        <p class="dls"><a class="dl" href="media/film-it.mp4" download="polyfonia-film-it.mp4"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Scarica<span class="vh"> il film</span></a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="row" id="icona" aria-labelledby="icona-h">
+  <div class="wrap row-in">
+    <h2 id="icona-h">Icona dell’app</h2>
+    <figure class="body icon-fig">
+      <div class="icon-tile"><img src="media/icon-256.png" width="128" height="128" loading="lazy" decoding="async"
+           alt="L’icona di Polyfonia: tre fader di vetro, rosso, verde e blu, con le manopole bianche, su un quadrato scuro dagli angoli arrotondati."></div>
+      <figcaption>
+        <p class="cap"><span>L’icona di Polyfonia</span></p>
+        <p class="meta">PNG, 1024&nbsp;×&nbsp;1024, con gli angoli trasparenti.</p>
+        <p class="dls"><a class="dl" href="media/icon-1024.png" download="polyfonia-icona-1024.png"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9M4 7l4 4 4-4M2.5 14.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Scarica<span class="vh"> l’icona</span></a></p>
+        <p class="note">Da usare così com’è, senza modifiche.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="row" id="contatto" aria-labelledby="contatto-h">
+  <div class="wrap row-in">
+    <h2 id="contatto-h">Contatto stampa</h2>
+    <div class="body">
+      <p class="mail"><a href="mailto:appsm9011@gmail.com">appsm9011@gmail.com</a></p>
+      <p class="intro">Per domande su Polyfonia, sulle immagini o sul film.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot l-en">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="index.html">Polyfonia</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li><a href="#it" hreflang="it" lang="it">Italiano</a></li>
+    </ul>
+    <p>© 2026 Armando Maggiore · Polyfonia is not affiliated with Apple Inc.</p>
+    <p>Apple, AirPods, FaceTime, Mac, MacBook Air, macOS and Safari are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc., registered in the U.S. and other countries and regions. Intel is a trademark of Intel Corporation or its subsidiaries.</p>
+  </div>
+</footer>
+
+<footer class="foot l-it" lang="it">
+  <div class="wrap">
+    <ul role="list">
+      <li><a href="index.html#it">Polyfonia</a></li>
+      <li><a href="support.html#it">Assistenza</a></li>
+      <li><a href="privacy.html#it">Informativa sulla privacy</a></li>
+      <li><a href="#en" hreflang="en" lang="en">English</a></li>
+    </ul>
+    <p>© 2026 Armando Maggiore · Polyfonia non è affiliata ad Apple Inc.</p>
+    <p>Apple, AirPods, FaceTime, Mac, MacBook Air, macOS e Safari sono marchi di Apple Inc., registrati negli Stati Uniti e in altri paesi e regioni. App Store è un marchio di servizio di Apple Inc., registrato negli Stati Uniti e in altri paesi e regioni. Intel è un marchio di Intel Corporation o delle sue consociate.</p>
+  </div>
+</footer>
+
+<script>
+  /* The language switch is pure CSS, so the tab title and the page language follow the half on screen from here.
+     Without this script the English title stays. */
+  (function () {
+    var title = document.querySelector('title'), en = document.getElementById('en'), it = document.getElementById('it');
+    var titleIt = title && title.getAttribute('data-title-it'), titleEn = title && title.textContent;
+    if (!titleIt || !en || !it || !window.getComputedStyle) return;
+    function sync() {
+      var italian = getComputedStyle(it).display !== 'none' && getComputedStyle(en).display === 'none';
+      document.documentElement.lang = italian ? 'it' : 'en';
+      document.title = italian ? titleIt : titleEn;
+    }
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
+  })();
+</script>
+<script>
+  /* Each language shows its film only if its own file is on the server (English: media/film-en.mp4, Italian:
+     media/film-it.mp4), with the file's size next to it: never a broken player. The page reads fine without
+     this script; the films then stay hidden. Nothing plays by itself. */
+  (function () {
+    var sections = document.querySelectorAll('section[data-film]');
+    for (var i = 0; i < sections.length; i++) check(sections[i]);
+
+    function check(section) {
+      var src = section.getAttribute('data-film');
+      var shown = false;
+      function show(bytes) {
+        if (shown) return;
+        shown = true;
+        section.hidden = false;
+        var link = document.querySelector('[data-film-link="' + section.id + '"]');
+        if (link) link.hidden = false;
+        var size = section.querySelector('[data-size]');
+        if (size && bytes > 0) {
+          var mb = (bytes / 1e6).toFixed(1);
+          size.textContent = ', ' + (section.closest('[lang="it"]') ? mb.replace('.', ',') : mb) + ' MB';
+        }
+      }
+      function probe() {   // page opened as a file, without a server: a video element says whether the film is there
+        var v = document.createElement('video');
+        v.preload = 'metadata';
+        v.muted = true;
+        v.addEventListener('loadedmetadata', function () { show(0); v.removeAttribute('src'); v.load(); });
+        v.src = src;
+      }
+      if (!window.fetch) { probe(); return; }
+      fetch(src, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+        if (r.ok && /^video\//.test(r.headers.get('content-type') || '')) show(Number(r.headers.get('content-length')) || 0);
+      }, probe);
+    }
+  })();
+</script>
+</body>
+</html>
